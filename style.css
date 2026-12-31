@@ -764,6 +764,12 @@ body.theme-light .phrase-progress-track {
 /* Row Elemental Tint & Pill on 4x8 Grid */
 .row-label.has-element {
   border-left: 4px solid var(--row-elem-color, var(--gold));
+  background: color-mix(in srgb, var(--row-elem-color) 11%, var(--bg));
+}
+
+.phrase-row.has-row-element .beat-cell:not(.is-current):not(.has-event) {
+  border-top: 2px solid color-mix(in srgb, var(--row-elem-color) 52%, transparent);
+  background: color-mix(in srgb, var(--row-elem-color) 7%, var(--bg-card));
 }
 
 .row-elem-pill {
@@ -1614,6 +1620,25 @@ body.projector-mode .elem-cue {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.runway-section.has-element {
+  border-color: color-mix(in srgb, var(--runway-elem-color, var(--teal)) 75%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--runway-elem-color, var(--teal)) 14%, var(--bg-elev)),
+    var(--bg-elev) 65%
+  );
+  box-shadow: 0 0 28px color-mix(in srgb, var(--runway-elem-color, var(--teal)) 22%, transparent);
+}
+
+.runway-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .runway-bar-label {
@@ -1622,7 +1647,71 @@ body.projector-mode .elem-cue {
   letter-spacing: 0.1em;
   color: var(--gold);
   text-transform: uppercase;
-  text-align: center;
+}
+
+.runway-elem-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.runway-elem-current {
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--runway-elem-color, var(--teal)) 26%, var(--bg));
+  border: 1.5px solid var(--runway-elem-color, var(--teal));
+  color: var(--text);
+}
+
+.runway-elem-next {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+}
+
+.runway-section.has-element .runway-pill:not(.is-current):not(.has-event) {
+  border-color: color-mix(in srgb, var(--runway-elem-color, var(--teal)) 45%, var(--border));
+  border-top: 4px solid var(--runway-elem-color, var(--teal));
+}
+
+.runway-elem-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+}
+
+.runway-elem-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--slot-color, var(--teal));
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: all 0.16s ease;
+}
+
+.runway-elem-slot.active-eight {
+  background: color-mix(in srgb, var(--slot-color, var(--teal)) 22%, var(--bg-card));
+  border-color: var(--slot-color, var(--teal));
+  color: var(--text);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--slot-color, var(--teal)) 28%, transparent);
+}
+
+.runway-elem-slot strong {
+  color: var(--text);
 }
 
 .runway-beats {
