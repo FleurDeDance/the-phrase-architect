@@ -769,12 +769,16 @@ body.theme-light .phrase-progress-track {
 }
 
 .primary-chip-btn:hover {
-  filter: brightness(1.08);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--teal) 88%, #ffffff), var(--teal));
 }
 
 .primary-chip-btn.coral {
   background: linear-gradient(135deg, var(--coral), #e11d48);
   color: #ffffff;
+}
+
+.primary-chip-btn.coral:hover {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--coral) 86%, #ffffff), var(--coral));
 }
 
 .file-upload-btn {
@@ -1608,7 +1612,7 @@ body.theme-light .phrase-progress-track {
 }
 
 .play-btn:hover {
-  filter: brightness(1.07);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 88%, #ffffff), #f59e0b);
 }
 
 .play-btn:active {
@@ -1619,6 +1623,10 @@ body.theme-light .phrase-progress-track {
   background: linear-gradient(135deg, var(--coral), #e11d48);
   color: #ffffff;
   box-shadow: 0 4px 16px var(--coral-soft);
+}
+
+.play-btn.playing:hover {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--coral) 86%, #ffffff), #e11d48);
 }
 
 .bpm-cluster {
