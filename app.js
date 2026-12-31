@@ -55,8 +55,7 @@
       partner: true,
       elemental: false       // Elemental Deck Crossover toggle (OFF by default)
     },
-    elementalCadence: 'half', // 'half' (every 2 Eights) | 'phrase' (every phrase) | 'eight' (every Eight)
-    rowElements: [],          // Element event IDs assigned per row of the phrase
+    rowElements: [],          // Exactly 1 Element event ID assigned per 8-count row
     kneeSafe: false,
 
     // Bridge to 1 state
@@ -148,7 +147,6 @@
     elemActiveQuality: $('elemActiveQuality'),
     elemActiveCue: $('elemActiveCue'),
     elemNextLabel: $('elemNextLabel'),
-    elemCadenceSelect: $('elemCadenceSelect'),
     elemShuffleBtn: $('elemShuffleBtn'),
 
     // Mode strips & workspaces
@@ -202,7 +200,11 @@
 
     runwaySection: $('runwaySection'),
     runwayBarLabel: $('runwayBarLabel'),
+    runwayElemStrip: $('runwayElemStrip'),
+    runwayElemCurrent: $('runwayElemCurrent'),
+    runwayElemNext: $('runwayElemNext'),
     runwayBeats: $('runwayBeats'),
+    runwayElemMap: $('runwayElemMap'),
     runwayUpcomingList: $('runwayUpcomingList'),
 
     // Transport Bar
@@ -307,7 +309,6 @@
         difficulty: state.difficulty,
         autoDeal: state.autoDeal,
         filters: state.filters,
-        elementalCadence: state.elementalCadence,
         kneeSafe: state.kneeSafe,
         puzzleIndex: state.puzzleIndex
       };
@@ -508,33 +509,21 @@
     'elem-aether': { icon: '✨', label: 'Aether', quality: 'Expansive • Still • Perimeter', color: '#7a68a6' }
   };
 
+  // Assign exactly ONE distinct Element per 8-count row (never repeating back-to-back)
   function dealRowElements() {
     const cfg = getPhraseConfig();
     const elemPool = P.EVENTS.filter((e) => e.category === 'elemental');
     const rows = cfg.rows;
     const assigned = [];
-    let currentEl = drawFromBag(elemPool, elementalBag);
+    let prevId = null;
 
     for (let r = 0; r < rows; r++) {
-      if (state.elementalCadence === 'eight') {
-        if (r > 0) {
-          let nextEl = drawFromBag(elemPool, elementalBag);
-          if (nextEl.id === currentEl.id && elemPool.length > 1) {
-            nextEl = drawFromBag(elemPool, elementalBag);
-          }
-          currentEl = nextEl;
-        }
-      } else if (state.elementalCadence === 'half') {
-        const halfRow = Math.max(1, Math.floor(rows / 2));
-        if (r === halfRow) {
-          let nextEl = drawFromBag(elemPool, elementalBag);
-          if (nextEl.id === currentEl.id && elemPool.length > 1) {
-            nextEl = drawFromBag(elemPool, elementalBag);
-          }
-          currentEl = nextEl;
-        }
+      let pick = drawFromBag(elemPool, elementalBag);
+      if (pick.id === prevId && elemPool.length > 1) {
+        pick = drawFromBag(elemPool, elementalBag);
       }
-      assigned.push(currentEl.id);
+      assigned.push(pick.id);
+      prevId = pick.id;
     }
     state.rowElements = assigned;
   }
@@ -557,41 +546,23 @@
 
     dom.elementalBanner.style.setProperty('--elem-color', meta.color);
     dom.elemActiveIcon.textContent = meta.icon;
-    dom.elemActiveName.textContent = meta.label;
+    dom.elemActiveName.textContent = `${meta.label} (Eight ${rowIdx + 1})`;
     dom.elemActiveQuality.textContent = meta.quality;
     dom.elemActiveCue.textContent = activeEv ? getEventCue(activeEv) : meta.quality;
 
-    // Find next row where the Element changes
-    let nextRow = null;
-    for (let offset = 1; offset <= cfg.rows; offset++) {
-      const candidateRow = (rowIdx + offset) % cfg.rows;
-      if (state.rowElements[candidateRow] !== activeId) {
-        nextRow = candidateRow;
-        break;
-      }
-    }
+    // Next Eight preview (1 Element per 8-count)
+    const nextRow = (rowIdx + 1) % cfg.rows;
+    const nextId = state.rowElements[nextRow] || 'elem-fire';
+    const nextMeta = ELEMENT_META[nextId] || ELEMENT_META['elem-fire'];
+    dom.elemNextLabel.textContent = nextRow === 0
+      ? `Next Major 1 → ${nextMeta.icon} ${nextMeta.label}`
+      : `Eight ${nextRow + 1} → ${nextMeta.icon} ${nextMeta.label}`;
 
-    if (nextRow !== null) {
-      const nextId = state.rowElements[nextRow];
-      const nextMeta = ELEMENT_META[nextId];
-      const nextBeat = nextRow * cfg.beatsPerRow + 1;
-      dom.elemNextLabel.textContent = nextBeat === 1
-        ? `Major 1 → ${nextMeta.icon} ${nextMeta.label}`
-        : `Eight ${nextRow + 1} (Beat ${nextBeat}) → ${nextMeta.icon} ${nextMeta.label}`;
-    } else {
-      dom.elemNextLabel.textContent = 'Fresh Element on next Major 1';
-    }
-
-    // Play Elemental sound signature & optional voice right when a new Element begins
-    if (triggerAudio && Audio.isPlaying && beatInRow === 1) {
-      const prevRow = (rowIdx - 1 + cfg.rows) % cfg.rows;
-      const isShift = (state.elementalCadence === 'phrase' && beat1 === 1) ||
-                      (state.rowElements[rowIdx] !== state.rowElements[prevRow]);
-      if (isShift && activeEv) {
-        Audio.playEventSound(activeEv.soundType);
-        if (state.voiceMode !== 'off') {
-          Audio.speak(activeEv.voice);
-        }
+    // Play Elemental sound signature & optional voice right on Beat 1 of each Eight
+    if (triggerAudio && Audio.isPlaying && beatInRow === 1 && activeEv) {
+      Audio.playEventSound(activeEv.soundType);
+      if (state.voiceMode !== 'off') {
+        Audio.speak(activeEv.voice);
       }
     }
   }
@@ -1032,6 +1003,8 @@
       const rowElemId = state.filters.elemental ? state.rowElements[r] : null;
       const rowElemMeta = rowElemId ? ELEMENT_META[rowElemId] : null;
       if (rowElemMeta) {
+        rowEl.classList.add('has-row-element');
+        rowEl.style.setProperty('--row-elem-color', rowElemMeta.color);
         labelEl.classList.add('has-element');
         labelEl.style.setProperty('--row-elem-color', rowElemMeta.color);
       }
@@ -1100,8 +1073,42 @@
     const evMap = getActiveEventMap();
     const rowIdx = Math.floor((currentBeat - 1) / cfg.beatsPerRow);
     const startBeat = rowIdx * cfg.beatsPerRow + 1;
+    const elemOn = Boolean(state.filters.elemental);
 
     dom.runwayBarLabel.textContent = (cfg.rowNames[rowIdx] || `Eight ${rowIdx + 1}`).toUpperCase();
+
+    // Integrate 1-Element-per-8-Count directly into the Runway!
+    dom.runwaySection.classList.toggle('has-element', elemOn);
+    dom.runwayElemStrip.classList.toggle('hidden', !elemOn);
+    dom.runwayElemMap.classList.toggle('hidden', !elemOn);
+
+    if (elemOn) {
+      if (!state.rowElements || state.rowElements.length !== cfg.rows) {
+        dealRowElements();
+      }
+      const activeId = state.rowElements[rowIdx] || 'elem-water';
+      const activeMeta = ELEMENT_META[activeId] || ELEMENT_META['elem-water'];
+      const nextRow = (rowIdx + 1) % cfg.rows;
+      const nextMeta = ELEMENT_META[state.rowElements[nextRow]] || ELEMENT_META['elem-fire'];
+
+      dom.runwaySection.style.setProperty('--runway-elem-color', activeMeta.color);
+      dom.runwayElemCurrent.textContent = `${activeMeta.icon} ${activeMeta.label.toUpperCase()} • ${activeMeta.quality}`;
+      dom.runwayElemNext.textContent = nextRow === 0
+        ? `Next Major 1 → ${nextMeta.icon} ${nextMeta.label}`
+        : `Next Eight → ${nextMeta.icon} ${nextMeta.label}`;
+
+      // 4-Eight (or N-Eight) Elemental Journey Map inside Runway
+      dom.runwayElemMap.innerHTML = '';
+      for (let r = 0; r < cfg.rows; r++) {
+        const m = ELEMENT_META[state.rowElements[r]] || ELEMENT_META['elem-earth'];
+        const slot = document.createElement('div');
+        slot.className = `runway-elem-slot ${r === rowIdx ? 'active-eight' : ''}`;
+        slot.style.setProperty('--slot-color', m.color);
+        slot.innerHTML = `<span>${cfg.meter === 3 ? `P${r + 1}` : `Eight ${r + 1}`}</span><strong>${m.icon} ${m.label}</strong>`;
+        dom.runwayElemMap.appendChild(slot);
+      }
+    }
+
     dom.runwayBeats.style.setProperty('--cols', cfg.beatsPerRow);
     dom.runwayBeats.innerHTML = '';
 
@@ -1306,12 +1313,10 @@
     currentBeat = beat1;
     currentPhraseNum = phraseNum;
 
-    // Deal fresh Elements on each new phrase cycle when Elemental Crossover is ON
-    if (state.filters.elemental && phraseNum > 0 && beat1 === 1) {
-      if (state.elementalCadence === 'phrase' || state.autoDeal) {
-        dealRowElements();
-        renderPhraseGrid();
-      }
+    // Deal fresh Elements (1 per Eight) on each new phrase cycle when Auto-Deal is ON
+    if (state.filters.elemental && phraseNum > 0 && beat1 === 1 && state.autoDeal) {
+      dealRowElements();
+      renderPhraseGrid();
     }
 
     // Hit Hunter smart auto-deal: wait until Beat 3 of a new phrase so any Major 1 event executes cleanly!
@@ -1916,13 +1921,6 @@
       saveState();
     });
     dom.quickElementalBtn.addEventListener('click', () => setElementalCrossover(!state.filters.elemental));
-    dom.elemCadenceSelect.addEventListener('change', (e) => {
-      state.elementalCadence = e.target.value;
-      dealRowElements();
-      renderElementalBanner(currentBeat, false);
-      renderPhraseGrid();
-      saveState();
-    });
     dom.elemShuffleBtn.addEventListener('click', () => {
       dealRowElements();
       const activeId = state.rowElements[Math.floor((currentBeat - 1) / getPhraseConfig().beatsPerRow)];
@@ -1930,7 +1928,8 @@
       if (activeEv) Audio.playEventSound(activeEv.soundType);
       renderElementalBanner(currentBeat, false);
       renderPhraseGrid();
-      showToast('✦ Shifted Elements!');
+      renderRunway();
+      showToast('✦ Shifted Elements (1 per Eight)!');
     });
     dom.quickChimesBtn.addEventListener('click', () => {
       state.chimesEnabled = !state.chimesEnabled;
@@ -2218,7 +2217,6 @@
     dom.hunterElementalToggle.checked = state.filters.elemental;
     dom.quickElementalState.textContent = state.filters.elemental ? 'ON' : 'OFF';
     dom.quickElementalBtn.classList.toggle('elemental-on', state.filters.elemental);
-    dom.elemCadenceSelect.value = state.elementalCadence || 'half';
     if (state.filters.elemental && (!state.rowElements || state.rowElements.length === 0)) {
       dealRowElements();
     }
