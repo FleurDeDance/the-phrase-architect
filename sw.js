@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phrase-architect-v7';
+const CACHE_NAME = 'phrase-architect-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
