@@ -59,6 +59,7 @@
       this.trackModeActive = false;
       this.trackOffsetSec = 0;
       this.trackRafId = null;
+      this.trackHeartbeatId = null;
       this.lastTrackBeatIndex = -1;
       this.onTrackTimeCallback = null;
       this.onTrackEndedCallback = null;
@@ -369,11 +370,35 @@
         cancelAnimationFrame(this.trackRafId);
         this.trackRafId = null;
       }
+      if (this.trackHeartbeatId) {
+        clearInterval(this.trackHeartbeatId);
+        this.trackHeartbeatId = null;
+      }
       if (this.trackAudio && !this.trackAudio.paused) {
         this.trackAudio.pause();
       }
       this.stopVisualTimers();
       this.cancelSpeech();
+    }
+
+    stopAndSuspendAll() {
+      this.stop();
+      if (this.masterGain && this.ctx) {
+        try {
+          const now = this.ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setValueAtTime(0, now);
+        } catch {
+          // ignore
+        }
+      }
+      if (this.ctx && this.ctx.state !== 'closed') {
+        try {
+          this.ctx.suspend().catch(() => {});
+        } catch {
+          // ignore
+        }
+      }
     }
 
     restart(keepPlaying = null) {
@@ -1260,7 +1285,7 @@
     }
 
     startTrackSyncLoop() {
-      const tick = () => {
+      const processTick = () => {
         if (!this.isPlaying || !this.trackModeActive || !this.trackAudio) return;
         const t = this.trackAudio.currentTime;
         const dur = this.getTrackDuration();
@@ -1282,9 +1307,17 @@
             }
           }
         }
-        this.trackRafId = requestAnimationFrame(tick);
       };
-      this.trackRafId = requestAnimationFrame(tick);
+
+      const rafTick = () => {
+        if (!this.isPlaying || !this.trackModeActive || !this.trackAudio) return;
+        processTick();
+        this.trackRafId = requestAnimationFrame(rafTick);
+      };
+
+      if (this.trackHeartbeatId) clearInterval(this.trackHeartbeatId);
+      this.trackHeartbeatId = setInterval(processTick, 180);
+      this.trackRafId = requestAnimationFrame(rafTick);
     }
   }
 
