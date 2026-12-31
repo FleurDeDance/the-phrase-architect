@@ -55,6 +55,8 @@
       partner: true,
       elemental: false       // Elemental Deck Crossover toggle (OFF by default)
     },
+    elementalCadence: 'half', // 'half' (every 2 Eights) | 'phrase' (every phrase) | 'eight' (every Eight)
+    rowElements: [],          // Element event IDs assigned per row of the phrase
     kneeSafe: false,
 
     // Bridge to 1 state
@@ -138,6 +140,16 @@
     teleCue: $('teleCue'),
     teleNextStrip: $('teleNextStrip'),
     teleNextDetail: $('teleNextDetail'),
+
+    // Elemental Deck Crossover Live Banner
+    elementalBanner: $('elementalBanner'),
+    elemActiveIcon: $('elemActiveIcon'),
+    elemActiveName: $('elemActiveName'),
+    elemActiveQuality: $('elemActiveQuality'),
+    elemActiveCue: $('elemActiveCue'),
+    elemNextLabel: $('elemNextLabel'),
+    elemCadenceSelect: $('elemCadenceSelect'),
+    elemShuffleBtn: $('elemShuffleBtn'),
 
     // Mode strips & workspaces
     stripPulse: $('stripPulse'),
@@ -295,6 +307,7 @@
         difficulty: state.difficulty,
         autoDeal: state.autoDeal,
         filters: state.filters,
+        elementalCadence: state.elementalCadence,
         kneeSafe: state.kneeSafe,
         puzzleIndex: state.puzzleIndex
       };
@@ -455,15 +468,7 @@
       for (let b = 1; b <= total; b += 1) slots.push(b);
     }
 
-    // If Elemental Deck Crossover is ON, place an Elemental Shift cleanly on Beat 1 or halfway Eight 1!
-    if (state.filters.elemental && elemPool.length > 0) {
-      const elemBeat = preserveMajorOne ? (total >= 16 ? Math.floor(total / 2) + 1 : 1) : (Math.random() < 0.65 ? 1 : (total >= 16 ? Math.floor(total / 2) + 1 : 1));
-      if (!newMap[elemBeat]) {
-        const elemEv = drawFromBag(elemPool, elementalBag);
-        newMap[elemBeat] = elemEv.id;
-      }
-    }
-
+    // Keep Hit Hunter musical hits focused on rhythm/hits/partner while the Elemental Banner drives the full-phrase Elemental arc!
     // Ensure Major 1 often has a musical payoff unless preserved
     if (!preserveMajorOne && !newMap[1] && Math.random() < 0.72 && regularPool.length > 0) {
       newMap[1] = drawFromBag(regularPool, shuffleBag).id;
@@ -490,6 +495,105 @@
     renderPhraseGrid();
     renderRunway();
     updateTeleprompter(currentBeat, false);
+  }
+
+  // --------------------------------------------------------------------------
+  // 5B. Elemental Deck Crossover Engine (Works Across ALL 4 Modes!)
+  // --------------------------------------------------------------------------
+  const ELEMENT_META = {
+    'elem-earth':  { icon: '🪨', label: 'Earth',  quality: 'Heavy • Grounded • Bound',     color: '#c86d44' },
+    'elem-water':  { icon: '🌊', label: 'Water',  quality: 'Flowing • Continuous • Curved', color: '#2b7a8c' },
+    'elem-fire':   { icon: '🔥', label: 'Fire',   quality: 'Sudden • Sharp • Explosive',    color: '#d94e36' },
+    'elem-air':    { icon: '💨', label: 'Air',    quality: 'Light • Buoyant • Suspended',   color: '#8db9d1' },
+    'elem-aether': { icon: '✨', label: 'Aether', quality: 'Expansive • Still • Perimeter', color: '#7a68a6' }
+  };
+
+  function dealRowElements() {
+    const cfg = getPhraseConfig();
+    const elemPool = P.EVENTS.filter((e) => e.category === 'elemental');
+    const rows = cfg.rows;
+    const assigned = [];
+    let currentEl = drawFromBag(elemPool, elementalBag);
+
+    for (let r = 0; r < rows; r++) {
+      if (state.elementalCadence === 'eight') {
+        if (r > 0) {
+          let nextEl = drawFromBag(elemPool, elementalBag);
+          if (nextEl.id === currentEl.id && elemPool.length > 1) {
+            nextEl = drawFromBag(elemPool, elementalBag);
+          }
+          currentEl = nextEl;
+        }
+      } else if (state.elementalCadence === 'half') {
+        const halfRow = Math.max(1, Math.floor(rows / 2));
+        if (r === halfRow) {
+          let nextEl = drawFromBag(elemPool, elementalBag);
+          if (nextEl.id === currentEl.id && elemPool.length > 1) {
+            nextEl = drawFromBag(elemPool, elementalBag);
+          }
+          currentEl = nextEl;
+        }
+      }
+      assigned.push(currentEl.id);
+    }
+    state.rowElements = assigned;
+  }
+
+  function renderElementalBanner(beat1 = currentBeat, triggerAudio = false) {
+    const enabled = Boolean(state.filters.elemental);
+    dom.elementalBanner.classList.toggle('hidden', !enabled);
+    if (!enabled) return;
+
+    const cfg = getPhraseConfig();
+    if (!state.rowElements || state.rowElements.length !== cfg.rows) {
+      dealRowElements();
+    }
+
+    const rowIdx = Math.floor((beat1 - 1) / cfg.beatsPerRow);
+    const beatInRow = ((beat1 - 1) % cfg.beatsPerRow) + 1;
+    const activeId = state.rowElements[rowIdx] || 'elem-water';
+    const activeEv = P.EVENT_MAP[activeId];
+    const meta = ELEMENT_META[activeId] || ELEMENT_META['elem-water'];
+
+    dom.elementalBanner.style.setProperty('--elem-color', meta.color);
+    dom.elemActiveIcon.textContent = meta.icon;
+    dom.elemActiveName.textContent = meta.label;
+    dom.elemActiveQuality.textContent = meta.quality;
+    dom.elemActiveCue.textContent = activeEv ? getEventCue(activeEv) : meta.quality;
+
+    // Find next row where the Element changes
+    let nextRow = null;
+    for (let offset = 1; offset <= cfg.rows; offset++) {
+      const candidateRow = (rowIdx + offset) % cfg.rows;
+      if (state.rowElements[candidateRow] !== activeId) {
+        nextRow = candidateRow;
+        break;
+      }
+    }
+
+    if (nextRow !== null) {
+      const nextId = state.rowElements[nextRow];
+      const nextMeta = ELEMENT_META[nextId];
+      const nextBeat = nextRow * cfg.beatsPerRow + 1;
+      dom.elemNextLabel.textContent = nextBeat === 1
+        ? `Major 1 → ${nextMeta.icon} ${nextMeta.label}`
+        : `Eight ${nextRow + 1} (Beat ${nextBeat}) → ${nextMeta.icon} ${nextMeta.label}`;
+    } else {
+      dom.elemNextLabel.textContent = 'Fresh Element on next Major 1';
+    }
+
+    // Play Elemental sound signature & optional voice right when a new Element begins
+    if (triggerAudio && Audio.isPlaying && beatInRow === 1) {
+      const prevRow = (rowIdx - 1 + cfg.rows) % cfg.rows;
+      const isShift = (state.elementalCadence === 'phrase' && beat1 === 1) ||
+                      (state.rowElements[rowIdx] !== state.rowElements[prevRow]);
+      if (isShift && activeEv) {
+        Audio.playEventSound(activeEv.soundType);
+        if (state.voiceMode !== 'off') {
+          Audio.speak(activeEv.voice);
+        }
+      }
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -925,9 +1029,16 @@
       const labelEl = document.createElement('div');
       labelEl.className = 'row-label';
       const jobText = lens.barJobs[r % lens.barJobs.length] || '';
+      const rowElemId = state.filters.elemental ? state.rowElements[r] : null;
+      const rowElemMeta = rowElemId ? ELEMENT_META[rowElemId] : null;
+      if (rowElemMeta) {
+        labelEl.classList.add('has-element');
+        labelEl.style.setProperty('--row-elem-color', rowElemMeta.color);
+      }
       labelEl.innerHTML = `
         <span class="row-num">${cfg.meter === 3 ? `Phrase ${r + 1}` : `Eight ${r + 1}`}</span>
         <span class="row-desc" title="${jobText}">${jobText}</span>
+        ${rowElemMeta ? `<span class="row-elem-pill">${rowElemMeta.icon} ${rowElemMeta.label}</span>` : ''}
       `;
       rowEl.appendChild(labelEl);
 
@@ -1195,6 +1306,14 @@
     currentBeat = beat1;
     currentPhraseNum = phraseNum;
 
+    // Deal fresh Elements on each new phrase cycle when Elemental Crossover is ON
+    if (state.filters.elemental && phraseNum > 0 && beat1 === 1) {
+      if (state.elementalCadence === 'phrase' || state.autoDeal) {
+        dealRowElements();
+        renderPhraseGrid();
+      }
+    }
+
     // Hit Hunter smart auto-deal: wait until Beat 3 of a new phrase so any Major 1 event executes cleanly!
     if (state.mode === 'hunter' && state.autoDeal && phraseNum > 0 && beat1 === 3) {
       dealHunterPhrase({ preserveMajorOne: false });
@@ -1202,6 +1321,7 @@
 
     updateActiveBeatHighlight(beat1);
     updateTeleprompter(beat1, true);
+    renderElementalBanner(beat1, true);
   }
 
   // --------------------------------------------------------------------------
@@ -1333,6 +1453,7 @@
     }
 
     renderGuideCard();
+    renderElementalBanner(currentBeat, false);
     renderPhraseGrid();
     renderRunway();
     updateTeleprompter(currentBeat, false);
@@ -1379,6 +1500,7 @@
     }
 
     renderBridgeWorkspace();
+    renderElementalBanner(currentBeat, false);
     renderPhraseGrid();
     updateTeleprompter(currentBeat, false);
     saveState();
@@ -1390,39 +1512,15 @@
     dom.phraseLengthSelect.value = phraseId;
     currentBeat = 1;
     syncAudioConfig();
+    if (state.filters.elemental) dealRowElements();
     if (state.mode === 'hunter') dealHunterPhrase();
     if (state.mode === 'bridge') renderBridgeWorkspace();
     renderGuideCard();
+    renderElementalBanner(currentBeat, false);
     renderPhraseGrid();
     renderRunway();
     updateTeleprompter(currentBeat, false);
     saveState();
-  }
-
-  function renderGuideCard() {
-    const g = P.MODE_GUIDES[state.mode] || P.MODE_GUIDES.pulse;
-    dom.studentGuideCard.classList.toggle('hidden', !state.showGuide);
-    dom.guideToggleBtn.classList.toggle('accent-gold', state.showGuide);
-    dom.guideStepBadge.textContent = g.badge;
-    dom.guideTitle.textContent = g.title;
-    dom.guideDesc.textContent = g.description;
-    dom.guideObjective.textContent = g.objective;
-    dom.guideTip.textContent = `💡 Tip: ${g.beginnerTip}`;
-    dom.guideStepsList.innerHTML = g.steps.map((s) => `<li>${s}</li>`).join('');
-  }
-
-  function setShowGuide(visible) {
-    state.showGuide = Boolean(visible);
-    renderGuideCard();
-    saveState();
-  }
-
-  function openBasicsModal() {
-    dom.basicsModalBackdrop.classList.remove('hidden');
-  }
-
-  function closeBasicsModal() {
-    dom.basicsModalBackdrop.classList.add('hidden');
   }
 
   function setBpm(val) {
@@ -1441,12 +1539,21 @@
     dom.quickElementalState.textContent = state.filters.elemental ? 'ON' : 'OFF';
     dom.quickElementalBtn.classList.toggle('elemental-on', state.filters.elemental);
 
+    if (state.filters.elemental) {
+      dealRowElements();
+      const activeId = state.rowElements[Math.floor((currentBeat - 1) / getPhraseConfig().beatsPerRow)];
+      const activeEv = P.EVENT_MAP[activeId];
+      if (activeEv) Audio.playEventSound(activeEv.soundType);
+    }
     if (state.mode === 'hunter') {
       dealHunterPhrase();
     }
+    renderElementalBanner(currentBeat, false);
+    renderPhraseGrid();
+    renderRunway();
     saveState();
     showToast(state.filters.elemental
-      ? '✦ Elemental Deck Crossover ON (Earth/Water/Fire/Air/Aether)'
+      ? '✦ Elemental Deck Crossover ON — shifts mapped across your phrase!'
       : 'Elemental Deck Crossover OFF');
   }
 
@@ -1535,6 +1642,7 @@
       dom.hunterElementalToggle.checked = c.elementalOn;
       dom.quickElementalState.textContent = c.elementalOn ? 'ON' : 'OFF';
       dom.quickElementalBtn.classList.toggle('elemental-on', c.elementalOn);
+      if (c.elementalOn) dealRowElements();
     }
     if (c.difficulty) {
       state.difficulty = c.difficulty;
@@ -1808,6 +1916,22 @@
       saveState();
     });
     dom.quickElementalBtn.addEventListener('click', () => setElementalCrossover(!state.filters.elemental));
+    dom.elemCadenceSelect.addEventListener('change', (e) => {
+      state.elementalCadence = e.target.value;
+      dealRowElements();
+      renderElementalBanner(currentBeat, false);
+      renderPhraseGrid();
+      saveState();
+    });
+    dom.elemShuffleBtn.addEventListener('click', () => {
+      dealRowElements();
+      const activeId = state.rowElements[Math.floor((currentBeat - 1) / getPhraseConfig().beatsPerRow)];
+      const activeEv = P.EVENT_MAP[activeId];
+      if (activeEv) Audio.playEventSound(activeEv.soundType);
+      renderElementalBanner(currentBeat, false);
+      renderPhraseGrid();
+      showToast('✦ Shifted Elements!');
+    });
     dom.quickChimesBtn.addEventListener('click', () => {
       state.chimesEnabled = !state.chimesEnabled;
       dom.quickChimesBtn.classList.toggle('active', state.chimesEnabled);
@@ -2017,6 +2141,7 @@
     }
     updateActiveBeatHighlight(1);
     updateTeleprompter(1, false);
+    renderElementalBanner(1, false);
     showToast(wasPlaying ? '↺ Restarted at Beat 1 (Major 1)' : '↺ Reset to Beat 1 (Major 1)');
   }
 
@@ -2093,6 +2218,10 @@
     dom.hunterElementalToggle.checked = state.filters.elemental;
     dom.quickElementalState.textContent = state.filters.elemental ? 'ON' : 'OFF';
     dom.quickElementalBtn.classList.toggle('elemental-on', state.filters.elemental);
+    dom.elemCadenceSelect.value = state.elementalCadence || 'half';
+    if (state.filters.elemental && (!state.rowElements || state.rowElements.length === 0)) {
+      dealRowElements();
+    }
     dom.kneeSafeToggle.checked = state.kneeSafe;
     dom.autoDealToggle.checked = state.autoDeal;
 
