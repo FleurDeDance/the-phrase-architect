@@ -1,0 +1,29 @@
+{
+  "name": "The Phrase Architect — Fleur de Dance",
+  "short_name": "Phrase Architect",
+  "description": "Interactive 32-beat musicality, phrasing, hit-hunting, and partner pattern-to-phrase studio web app by Fleur de Dance.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

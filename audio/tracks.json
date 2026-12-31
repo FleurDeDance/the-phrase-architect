@@ -1,0 +1,24 @@
+{
+  "notes": "Drop custom MP3/WAV studio or Suno tracks into this audio/ folder, set enabled: true, and reload Track Lab!",
+  "tracks": [
+    {
+      "title": "WCS 92 BPM Practice Groove (Drop-In Slot)",
+      "file": "wcs-92-groove.mp3",
+      "bpm": 92,
+      "offsetSec": 0.0,
+      "enabled": false,
+      "markers": [
+        { "id": "sample-1", "timeSec": 10.43, "beatInPhrase": 17, "eventId": "half-time" },
+        { "id": "sample-2", "timeSec": 20.87, "beatInPhrase": 1, "eventId": "freeze" }
+      ]
+    },
+    {
+      "title": "Slow Blues 78 BPM Lyrical (Drop-In Slot)",
+      "file": "slow-blues-78.mp3",
+      "bpm": 78,
+      "offsetSec": 0.0,
+      "enabled": false,
+      "markers": []
+    }
+  ]
+}
