@@ -165,6 +165,33 @@
         </div>
       </section>
 
+      <!-- ELEMENTAL DECK CROSSOVER LIVE BANNER (Appears immediately when ✦ Elemental is ON) -->
+      <section class="elemental-banner hidden" id="elementalBanner" aria-live="polite">
+        <div class="elem-active-side">
+          <span class="elem-icon" id="elemActiveIcon">🌊</span>
+          <div class="elem-info">
+            <div class="elem-title-row">
+              <span class="elem-kicker">✦ ELEMENTAL DECK CROSSOVER</span>
+              <span class="elem-name" id="elemActiveName">Water</span>
+              <span class="elem-quality" id="elemActiveQuality">Flowing • Continuous • Curved</span>
+            </div>
+            <p class="elem-cue" id="elemActiveCue">Pour momentum seamlessly through the joints with zero hard stops.</p>
+          </div>
+        </div>
+        <div class="elem-controls-side">
+          <div class="elem-upcoming" id="elemUpcomingBadge">
+            <small>NEXT SHIFT</small>
+            <strong id="elemNextLabel">Beat 17 → 🔥 Fire</strong>
+          </div>
+          <select id="elemCadenceSelect" class="pill-select compact" title="How often the Element shifts">
+            <option value="half">Shift Every 2 Eights</option>
+            <option value="phrase">Shift Every Phrase (Major 1)</option>
+            <option value="eight">Shift Every Eight</option>
+          </select>
+          <button id="elemShuffleBtn" class="chip-btn" title="Deal fresh Elements now">🎲 Shift Elements</button>
+        </div>
+      </section>
+
       <!-- ==============================================================
            MODE-SPECIFIC TOOL STRIP (Dynamically shown per active mode)
            ============================================================== -->
