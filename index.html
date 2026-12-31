@@ -180,15 +180,10 @@
         </div>
         <div class="elem-controls-side">
           <div class="elem-upcoming" id="elemUpcomingBadge">
-            <small>NEXT SHIFT</small>
-            <strong id="elemNextLabel">Beat 17 → 🔥 Fire</strong>
+            <small>NEXT EIGHT</small>
+            <strong id="elemNextLabel">Eight 2 → 🔥 Fire</strong>
           </div>
-          <select id="elemCadenceSelect" class="pill-select compact" title="How often the Element shifts">
-            <option value="half">Shift Every 2 Eights</option>
-            <option value="phrase">Shift Every Phrase (Major 1)</option>
-            <option value="eight">Shift Every Eight</option>
-          </select>
-          <button id="elemShuffleBtn" class="chip-btn" title="Deal fresh Elements now">🎲 Shift Elements</button>
+          <button id="elemShuffleBtn" class="chip-btn" title="Deal fresh Elements (1 per Eight)">🎲 Shift Elements</button>
         </div>
       </section>
 
@@ -362,8 +357,15 @@
 
       <!-- RUNWAY VIEW (Zoomed 10-ft Timeline — toggled via Runway button) -->
       <section class="runway-section hidden" id="runwaySection">
-        <div class="runway-bar-label" id="runwayBarLabel">EIGHT 1 OF 4 — ESTABLISH</div>
+        <div class="runway-header-bar">
+          <div class="runway-bar-label" id="runwayBarLabel">EIGHT 1 OF 4 — ESTABLISH</div>
+          <div class="runway-elem-strip hidden" id="runwayElemStrip">
+            <span class="runway-elem-current" id="runwayElemCurrent">🌊 WATER • Flowing • Continuous</span>
+            <span class="runway-elem-next" id="runwayElemNext">Next Eight → 🔥 Fire</span>
+          </div>
+        </div>
         <div class="runway-beats" id="runwayBeats"></div>
+        <div class="runway-elem-map hidden" id="runwayElemMap" aria-label="Element per Eight overview"></div>
         <div class="runway-upcoming-list" id="runwayUpcomingList"></div>
       </section>
 
