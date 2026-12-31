@@ -656,6 +656,143 @@ body.theme-light .phrase-progress-track {
 }
 
 /* ==========================================================================
+   ELEMENTAL DECK CROSSOVER LIVE BANNER
+   ========================================================================== */
+.elemental-banner {
+  --elem-color: #2b7a8c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--elem-color) 24%, var(--bg-elev)),
+    var(--bg-elev) 62%
+  );
+  border: 1.5px solid color-mix(in srgb, var(--elem-color) 72%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--elem-color) 22%, transparent);
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.elem-active-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1 1 360px;
+}
+
+.elem-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--elem-color) 26%, var(--bg));
+  border: 1.5px solid var(--elem-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65rem;
+  flex-shrink: 0;
+}
+
+.elem-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.elem-kicker {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--elem-color) 25%, transparent);
+  color: var(--elem-color);
+}
+
+.elem-name {
+  font-size: 1.18rem;
+  font-weight: 850;
+  color: var(--text);
+}
+
+.elem-quality {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--elem-color);
+}
+
+.elem-cue {
+  margin: 4px 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.38;
+}
+
+.elem-controls-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.elem-upcoming {
+  display: flex;
+  flex-direction: column;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+}
+
+.elem-upcoming small {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.elem-upcoming strong {
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+/* Row Elemental Tint & Pill on 4x8 Grid */
+.row-label.has-element {
+  border-left: 4px solid var(--row-elem-color, var(--gold));
+}
+
+.row-elem-pill {
+  display: inline-block;
+  margin-top: 3px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--row-elem-color) 24%, transparent);
+  color: var(--row-elem-color);
+  width: fit-content;
+}
+
+body.projector-mode .elemental-banner {
+  padding: 16px 22px;
+}
+
+body.projector-mode .elem-name {
+  font-size: 1.8rem;
+}
+
+body.projector-mode .elem-cue {
+  font-size: 1.15rem;
+}
+
+/* ==========================================================================
    MODE STRIPS (Pulse & Hit Hunter)
    ========================================================================== */
 .mode-strip {
