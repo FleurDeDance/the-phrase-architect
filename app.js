@@ -1937,12 +1937,14 @@
       if (e.target === dom.pinModalBackdrop) closePinModal();
     });
 
-    // Keyboard shortcuts
+    // Keyboard shortcuts (safe against browser modifiers & interactive focus)
     window.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
 
       if (e.code === 'Space') {
+        if (tag === 'button' || tag === 'a') return;
         e.preventDefault();
         togglePlay();
       } else if (e.key === '0') {
@@ -2113,6 +2115,61 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   }
+
+  // Mandatory Exit Cutoff — Stop All Audio, Speech, Timers & Wake Locks
+  let wakeLockSentinel = null;
+  function stopAllMediaAndTimers() {
+    try {
+      Audio.stopAndSuspendAll();
+    } catch {
+      // ignore
+    }
+    try {
+      if (toastTimer) {
+        clearTimeout(toastTimer);
+        toastTimer = null;
+      }
+    } catch {
+      // ignore
+    }
+    try {
+      document.querySelectorAll('audio, video').forEach((el) => {
+        try { el.pause(); } catch {}
+      });
+      document.querySelectorAll('iframe').forEach((el) => {
+        try { el.removeAttribute('src'); } catch {}
+      });
+    } catch {
+      // ignore
+    }
+    try {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    } catch {
+      // ignore
+    }
+    try {
+      if (wakeLockSentinel && typeof wakeLockSentinel.release === 'function') {
+        wakeLockSentinel.release().catch(() => {});
+        wakeLockSentinel = null;
+      }
+    } catch {
+      // ignore
+    }
+    if (dom.playPauseBtn) {
+      dom.playPauseBtn.classList.remove('playing');
+      dom.playPauseIcon.textContent = '▶';
+      dom.playPauseText.textContent = 'Play';
+      if (dom.projPlayBtn) dom.projPlayBtn.textContent = '▶ Play';
+    }
+  }
+
+  window.addEventListener('pagehide', stopAllMediaAndTimers);
+  window.addEventListener('beforeunload', stopAllMediaAndTimers);
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'fddStopAudio') {
+      stopAllMediaAndTimers();
+    }
+  });
 
   // Unlock Web Audio cleanly on first user interaction
   const unlockOnce = () => {
