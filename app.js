@@ -2307,6 +2307,17 @@
   window.addEventListener('pointerdown', unlockOnce, { passive: true });
   window.addEventListener('keydown', unlockOnce, { passive: true });
 
+  // Mobile transport drawer toggle (keeps bottom bar 1 sleek row on phones)
+  const mobileTransportToggleBtn = document.getElementById('mobileTransportToggleBtn');
+  const transportBarEl = document.getElementById('transportBar');
+  if (mobileTransportToggleBtn && transportBarEl) {
+    mobileTransportToggleBtn.addEventListener('click', () => {
+      const expanded = transportBarEl.classList.toggle('mobile-expanded');
+      mobileTransportToggleBtn.setAttribute('aria-expanded', String(expanded));
+      mobileTransportToggleBtn.textContent = expanded ? '🎛 Audio ▴' : '🎛 Audio ▾';
+    });
+  }
+
   bindEvents();
   hydrateUI();
   registerServiceWorker();
