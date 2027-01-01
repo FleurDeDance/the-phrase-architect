@@ -11,7 +11,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=1.1.0" />
 </head>
 <body class="theme-dark">
   <div class="app-shell" id="appShell">
@@ -38,16 +38,16 @@
 
       <nav class="mode-tabs" role="tablist" aria-label="Practice Modes">
         <button class="mode-tab active" data-mode="pulse" role="tab" aria-selected="true">
-          <span class="tab-dot" style="--dot:#eab308"></span>Phrase Pulse
+          <span class="tab-dot" style="--dot:#eab308"></span>1 · Phrase Pulse
         </button>
         <button class="mode-tab" data-mode="hunter" role="tab" aria-selected="false">
-          <span class="tab-dot" style="--dot:#f43f5e"></span>Hit Hunter
+          <span class="tab-dot" style="--dot:#f43f5e"></span>2 · Hit Hunter
         </button>
         <button class="mode-tab" data-mode="bridge" role="tab" aria-selected="false">
-          <span class="tab-dot" style="--dot:#14b8a6"></span>Bridge to 1
+          <span class="tab-dot" style="--dot:#14b8a6"></span>3 · Bridge to 1
         </button>
         <button class="mode-tab" data-mode="track" role="tab" aria-selected="false">
-          <span class="tab-dot" style="--dot:#a78bfa"></span>Track Lab
+          <span class="tab-dot" style="--dot:#a78bfa"></span>4 · Track Lab
         </button>
       </nav>
 
@@ -374,7 +374,7 @@
     <!-- ================================================================
          STICKY BOTTOM TRANSPORT BAR
          ================================================================ -->
-    <footer class="transport-bar">
+    <footer class="transport-bar" id="transportBar">
       <div class="transport-left">
         <button id="playPauseBtn" class="play-btn" title="Play / Pause (Space)">
           <span id="playPauseIcon">▶</span>
@@ -394,6 +394,10 @@
           <button id="bpmUpBtn" class="step-btn" aria-label="Increase BPM">+</button>
           <button id="tapBpmBtn" class="tap-btn" title="Tap tempo (T)">Tap</button>
         </div>
+
+        <button id="mobileTransportToggleBtn" class="sync-btn mobile-transport-toggle" type="button" aria-expanded="false" title="Show or hide groove, sync, volume &amp; sound toggles">
+          🎛 Audio ▾
+        </button>
       </div>
 
       <div class="transport-center">
@@ -625,8 +629,8 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="presets.js"></script>
-  <script src="audio.js"></script>
-  <script src="app.js"></script>
+  <script src="presets.js?v=1.1.0"></script>
+  <script src="audio.js?v=1.1.0"></script>
+  <script src="app.js?v=1.1.0"></script>
 </body>
 </html>
