@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phrase-architect-v9';
+const CACHE_NAME = 'phrase-architect-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -53,6 +53,6 @@ self.addEventListener('fetch', (event) => {
         );
         return response;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request, { ignoreSearch: true }))
   );
 });

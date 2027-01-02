@@ -1,636 +1,637 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>The Phrase Architect — Fleur de Dance Musicality Lab</title>
-  <meta name="description" content="Interactive 32-beat musicality, phrasing, hit-hunting, and partner pattern-to-phrase studio web app by Fleur de Dance." />
-  <meta name="theme-color" content="#0f1115" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Phrase Architect — 32-Beat Musicality Atelier | Fleur de Dance</title>
+  <meta name="description" content="Interactive 32-beat musicality, hit-hunting, Bridge-to-1 pattern math, and Track Lab studio web app by Fleur de Dance." />
+  <meta name="theme-color" content="#0b0c10" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
   <link rel="apple-touch-icon" href="assets/icon-192.png" />
-  <link rel="stylesheet" href="style.css?v=1.1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=2.0.0" />
 </head>
 <body class="theme-dark">
-  <div class="app-shell" id="appShell">
+  <div id="appShell" class="app-shell">
+    <div class="ambient-veil" aria-hidden="true"></div>
 
     <!-- ================================================================
-         TOP HEADER BAR
+         WELCOME GATE (5-SECOND ON-RAMP • 3 FOCUS ZONES)
          ================================================================ -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 36 36" width="28" height="28">
-            <rect x="2" y="2" width="32" height="32" rx="8" fill="#171b23" stroke="#eab308" stroke-width="2"/>
-            <rect x="7" y="10" width="5" height="16" rx="2" fill="#eab308"/>
-            <rect x="14" y="15" width="4" height="11" rx="2" fill="#14b8a6"/>
-            <rect x="20" y="12" width="4" height="14" rx="2" fill="#14b8a6"/>
-            <rect x="26" y="8" width="4" height="18" rx="2" fill="#f43f5e"/>
-          </svg>
+    <section id="welcomeGate" class="welcome-gate" aria-label="Welcome to The Phrase Architect">
+      <div class="welcome-card">
+        <!-- Focus 1: Brand Emblem & Promise -->
+        <div class="welcome-head">
+          <div class="brand-crest" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="36" height="36" rx="10" stroke="currentColor" stroke-width="1.2" opacity="0.4" />
+              <rect x="10" y="13" width="4.5" height="19" rx="2" fill="#e2c078" />
+              <rect x="17.5" y="18" width="4.5" height="14" rx="2" fill="#46a88c" />
+              <rect x="25" y="15" width="4.5" height="17" rx="2" fill="#46a88c" />
+              <rect x="32.5" y="10" width="4.5" height="22" rx="2" fill="#e06d80" />
+            </svg>
+          </div>
+          <p class="welcome-eyebrow">FLEUR DE DANCE • MUSICALITY ATELIER</p>
+          <h1 class="welcome-title">The Phrase Architect</h1>
+          <p class="welcome-promise">Feel the <strong>32-beat musical story</strong>, anticipate drops early, and land every partner pattern cleanly on <strong>Major 1</strong>.</p>
         </div>
-        <div class="brand-text">
-          <h1>The Phrase Architect</h1>
-          <span class="brand-sub">Fleur de Dance • Musicality Lab</span>
+
+        <!-- Focus 2: Choose Partner Dance Lens -->
+        <div class="welcome-lens-block">
+          <span class="micro-label">CHOOSE YOUR PARTNER DANCE LENS</span>
+          <div id="welcomeLensGroup" class="lens-selector" role="radiogroup" aria-label="Partner dance style lens">
+            <button type="button" class="lens-option active" data-lens="wcs" role="radio" aria-checked="true">
+              <span class="lens-option-title">WCS</span>
+              <span class="lens-option-sub">92 BPM • Swung</span>
+            </button>
+            <button type="button" class="lens-option" data-lens="smooth" role="radio" aria-checked="false">
+              <span class="lens-option-title">Smooth</span>
+              <span class="lens-option-sub">90 BPM • Lyrical</span>
+            </button>
+            <button type="button" class="lens-option" data-lens="latin" role="radio" aria-checked="false">
+              <span class="lens-option-title">Latin</span>
+              <span class="lens-option-sub">104 BPM • Clave</span>
+            </button>
+            <button type="button" class="lens-option" data-lens="country" role="radio" aria-checked="false">
+              <span class="lens-option-title">Country</span>
+              <span class="lens-option-sub">86 BPM • NC2S</span>
+            </button>
+            <button type="button" class="lens-option" data-lens="all" role="radio" aria-checked="false">
+              <span class="lens-option-title">All Partner</span>
+              <span class="lens-option-sub">96 BPM • Open</span>
+            </button>
+          </div>
+          <p id="welcomeLensPreview" class="welcome-lens-preview">West Coast Swing • 32-Beat (4×8) • WCS Pocket Groove</p>
         </div>
+
+        <!-- Focus 3: 4 Clear Training Modes -->
+        <div class="welcome-actions">
+          <button type="button" id="enterPulseBtn" class="hero-cta">
+            <svg class="ico" viewBox="0 0 20 20" fill="none" aria-hidden="true"><polygon points="6,4 16,10 6,16" fill="currentColor"/></svg>
+            <span>Start in Phrase Pulse</span>
+          </button>
+          <div class="welcome-secondary-row">
+            <button type="button" id="enterHunterBtn" class="ghost-cta">Hit Hunter</button>
+            <button type="button" id="enterBridgeBtn" class="ghost-cta">Bridge to 1</button>
+            <button type="button" id="enterTrackBtn" class="ghost-cta">Track Lab</button>
+          </div>
+        </div>
+
+        <p class="welcome-footnote">4-Eight harmonic studio synth • Works offline • Voice callouts off by default</p>
       </div>
-
-      <nav class="mode-tabs" role="tablist" aria-label="Practice Modes">
-        <button class="mode-tab active" data-mode="pulse" role="tab" aria-selected="true">
-          <span class="tab-dot" style="--dot:#eab308"></span>1 · Phrase Pulse
-        </button>
-        <button class="mode-tab" data-mode="hunter" role="tab" aria-selected="false">
-          <span class="tab-dot" style="--dot:#f43f5e"></span>2 · Hit Hunter
-        </button>
-        <button class="mode-tab" data-mode="bridge" role="tab" aria-selected="false">
-          <span class="tab-dot" style="--dot:#14b8a6"></span>3 · Bridge to 1
-        </button>
-        <button class="mode-tab" data-mode="track" role="tab" aria-selected="false">
-          <span class="tab-dot" style="--dot:#a78bfa"></span>4 · Track Lab
-        </button>
-      </nav>
-
-      <div class="topbar-actions">
-        <label class="lens-select-wrap" title="Partner Dance Style Lens">
-          <span class="sr-only">Partner Dance Style</span>
-          <select id="styleLensSelect" class="pill-select">
-            <option value="wcs">WCS</option>
-            <option value="smooth">Smooth / Std</option>
-            <option value="latin">Latin / Rhythm</option>
-            <option value="country">Country / NC2S</option>
-            <option value="all">All Partner</option>
-          </select>
-        </label>
-
-        <button id="guideToggleBtn" class="icon-pill" title="Show / Hide Student Guide & Objectives">
-          ? Guide
-        </button>
-
-        <button id="howItWorksBtn" class="icon-pill" title="New Dancer Quick Guide — How 32-Beat Phrasing Works">
-          Basics
-        </button>
-
-        <button id="viewToggleBtn" class="icon-pill" title="Switch between 4×8 Grid and Studio Runway View">
-          <span id="viewToggleLabel">Runway</span>
-        </button>
-
-        <button id="themeToggleBtn" class="icon-pill" title="Toggle Dark / Light Mode" aria-label="Toggle theme">
-          <span id="themeToggleIcon">☀️</span>
-        </button>
-
-        <button id="projectorBtn" class="icon-pill accent-gold" title="Studio Projector Mode (P)">
-          Projector
-        </button>
-
-        <button id="drawerOpenBtn" class="icon-pill" title="Studio Controls, Presets & Filters">
-          ☰ Studio
-        </button>
-      </div>
-    </header>
-
-    <!-- Projector Exit Floating Pill (visible only in Projector Mode) -->
-    <div class="projector-bar" id="projectorBar" aria-hidden="true">
-      <span class="projector-badge">PROJECTOR MODE • <span id="projectorModeName">Phrase Pulse</span> • <span id="projectorBpm">92</span> BPM</span>
-      <div class="projector-actions">
-        <button id="projPlayBtn" class="proj-btn">▶ Play</button>
-        <button id="projRestartBtn" class="proj-btn" title="Restart from Major 1 (0)">↺ Restart</button>
-        <button id="projDealBtn" class="proj-btn">🎲 Deal</button>
-        <button id="projSnapBtn" class="proj-btn">◎ Snap 1</button>
-        <button id="projExitBtn" class="proj-btn exit">✕ Exit (P)</button>
-      </div>
-    </div>
+    </section>
 
     <!-- ================================================================
-         MAIN CONTENT AREA
+         ACTIVE PHRASING ATELIER (3 FOCUS ELEMENTS • ZERO-SCROLL SHELL)
          ================================================================ -->
-    <main class="main-stage">
+    <div id="atelierShell" class="atelier-shell hidden">
 
-      <!-- STUDENT GUIDE & MODE OBJECTIVE CARD (Collapsible, Auto-Hidden in Projector Mode) -->
-      <section class="guide-card" id="studentGuideCard" aria-label="Mode Description and Learning Objective">
-        <div class="guide-card-top">
-          <div class="guide-title-group">
-            <span class="guide-step-badge" id="guideStepBadge">STEP 1 • FOUNDATION</span>
-            <h2 class="guide-title" id="guideTitle">Phrase Pulse — Feel the 4×8 Musical Story</h2>
-          </div>
-          <div class="guide-top-actions">
-            <button class="chip-btn" id="guideOpenBasicsBtn">📘 New to Phrasing?</button>
-            <button class="icon-pill" id="guideCollapseBtn" title="Hide guide panel">Hide</button>
-          </div>
+      <!-- Projector Mode Minimal Bar -->
+      <div id="projectorBar" class="projector-bar hidden" aria-hidden="true">
+        <div class="proj-left">
+          <span class="proj-brand">THE PHRASE ARCHITECT</span>
+          <span class="proj-sep">•</span>
+          <strong id="projectorModeName">Phrase Pulse</strong>
+          <span class="proj-bpm-pill"><span id="projectorBpm">92</span> BPM</span>
         </div>
-        <p class="guide-desc" id="guideDesc"></p>
-        <div class="guide-grid">
-          <div class="guide-box objective-box">
-            <span class="guide-box-label">🎯 YOUR OBJECTIVE</span>
-            <p id="guideObjective"></p>
-            <div class="guide-tip" id="guideTip"></div>
-          </div>
-          <div class="guide-box steps-box">
-            <span class="guide-box-label">👣 HOW TO PRACTICE</span>
-            <ol id="guideStepsList"></ol>
-          </div>
+        <div class="proj-controls">
+          <button type="button" id="projPlayBtn" class="dock-btn dock-btn-gold">Play</button>
+          <button type="button" id="projRestartBtn" class="dock-btn">↺ 1</button>
+          <button type="button" id="projDealBtn" class="dock-btn">Deal Phrase</button>
+          <button type="button" id="projSnapBtn" class="dock-btn">Snap 1</button>
+          <button type="button" id="projExitBtn" class="dock-btn">Exit Projector</button>
         </div>
-      </section>
+      </div>
 
-      <!-- HERO TELEPROMPTER & COUNT STAGE -->
-      <section class="hero-stage" id="heroStage" aria-live="polite">
-        <div class="count-panel" id="countPanel">
-          <div class="count-meta-top">
-            <span class="phrase-tag" id="phraseStructureTag">32-Beat • 4×8</span>
-            <span class="bar-badge" id="barBadge">Eight 1 of 4</span>
-          </div>
-          <div class="giant-count-wrap">
-            <div class="giant-count" id="giantCount">1</div>
-            <div class="beat-of-total" id="beatOfTotal">Beat 1 / 32</div>
-          </div>
-          <div class="bar-job-line" id="barJobLine">Establish slot &amp; elastic tone</div>
-          <div class="phrase-progress-track">
-            <div class="phrase-progress-fill" id="phraseProgressFill"></div>
-          </div>
-        </div>
-
-        <div class="teleprompter-panel" id="teleprompterPanel">
-          <div class="tele-status-row">
-            <span class="tele-pill" id="teleStatusPill">READY</span>
-            <span class="tele-countdown" id="teleCountdown">Press Space or Play to begin</span>
-          </div>
-          <div class="tele-headline" id="teleHeadline">Feel the 32-Beat Architecture</div>
-          <p class="tele-cue" id="teleCue">
-            Tap any beat below to pin a musical event, or switch to Hit Hunter for surprise drops &amp; freezes.
-          </p>
-          <div class="tele-next-strip" id="teleNextStrip">
-            <span class="next-label">UP NEXT</span>
-            <span class="next-detail" id="teleNextDetail">Major 1 arrives cleanly after Beat 32</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ELEMENTAL DECK CROSSOVER LIVE BANNER (Appears immediately when ✦ Elemental is ON) -->
-      <section class="elemental-banner hidden" id="elementalBanner" aria-live="polite">
-        <div class="elem-active-side">
-          <span class="elem-icon" id="elemActiveIcon">🌊</span>
-          <div class="elem-info">
-            <div class="elem-title-row">
-              <span class="elem-kicker">✦ ELEMENTAL DECK CROSSOVER</span>
-              <span class="elem-name" id="elemActiveName">Water</span>
-              <span class="elem-quality" id="elemActiveQuality">Flowing • Continuous • Curved</span>
-            </div>
-            <p class="elem-cue" id="elemActiveCue">Pour momentum seamlessly through the joints with zero hard stops.</p>
-          </div>
-        </div>
-        <div class="elem-controls-side">
-          <div class="elem-upcoming" id="elemUpcomingBadge">
-            <small>NEXT EIGHT</small>
-            <strong id="elemNextLabel">Eight 2 → 🔥 Fire</strong>
-          </div>
-          <button id="elemShuffleBtn" class="chip-btn" title="Deal fresh Elements (1 per Eight)">🎲 Shift Elements</button>
-        </div>
-      </section>
-
-      <!-- ==============================================================
-           MODE-SPECIFIC TOOL STRIP (Dynamically shown per active mode)
-           ============================================================== -->
-
-      <!-- PULSE STRIP -->
-      <section class="mode-strip" id="stripPulse">
-        <div class="strip-group">
-          <span class="strip-title">Phrase Blueprint</span>
-          <span class="strip-hint">Tap any beat cell below to pin or edit an accent.</span>
-        </div>
-        <div class="strip-actions">
-          <button class="chip-btn" id="pulsePresetWarmupBtn">★ WCS Warm-Up</button>
-          <button class="chip-btn" id="pulseMajorOneBtn">◎ Major 1 Freeze</button>
-          <button class="chip-btn" id="pulseClearBtn">Clear Pins</button>
-        </div>
-      </section>
-
-      <!-- HIT HUNTER STRIP -->
-      <section class="mode-strip hidden" id="stripHunter">
-        <div class="strip-group">
-          <span class="strip-title">Hit Hunter</span>
-          <div class="segmented" id="difficultyGroup" role="group" aria-label="Difficulty">
-            <button class="seg-btn" data-diff="guided">Guided</button>
-            <button class="seg-btn active" data-diff="studio">Studio</button>
-            <button class="seg-btn" data-diff="improviser">Improviser</button>
-          </div>
-          <label class="inline-toggle" title="Automatically deal fresh hits on every new 32-beat phrase">
-            <input type="checkbox" id="autoDealToggle" checked />
-            <span>Auto-Deal</span>
-          </label>
-          <label class="inline-toggle" title="Include Partner Conversation prompts (Spotlight, Hijack, Mirror, Shared Freeze)">
-            <input type="checkbox" id="hunterPartnerToggle" checked />
-            <span>Partner</span>
-          </label>
-          <label class="inline-toggle elemental-chip" title="Elemental Deck Crossover — drop Earth/Water/Fire/Air/Aether shifts on phrase changes">
-            <input type="checkbox" id="hunterElementalToggle" />
-            <span>✦ Elemental</span>
-          </label>
-        </div>
-        <div class="strip-actions">
-          <button class="primary-chip-btn" id="dealPhraseBtn">🎲 Deal New Phrase (R)</button>
-        </div>
-      </section>
-
-      <!-- BRIDGE TO 1 WORKSPACE -->
-      <section class="bridge-workspace hidden" id="bridgeWorkspace">
-        <div class="bridge-header">
-          <div class="bridge-puzzle-info">
-            <div class="bridge-title-row">
-              <span class="bridge-badge">BRIDGE TO 1</span>
-              <h2 id="bridgePuzzleTitle">Classic 3-Pattern Gap (12 Beats Left)</h2>
-            </div>
-            <p id="bridgePuzzlePrompt">You danced 6 + 8 + 6 = 20 beats. Build a 12-beat bridge to hit the Major 1!</p>
-          </div>
-          <div class="bridge-header-actions">
-            <button class="chip-btn" id="bridgeNewPuzzleBtn">🎲 Next Puzzle</button>
-            <button class="chip-btn" id="bridgeRandomPuzzleBtn">⚡ Random Gap</button>
-            <button class="chip-btn" id="bridgeClearUserBtn">Clear Added</button>
-            <button class="chip-btn" id="bridgeClearAllBtn">Empty Canvas</button>
-          </div>
-        </div>
-
-        <div class="bridge-equation-bar" id="bridgeEquationBar">
-          <div class="equation-left">
-            <span class="eq-label">PHRASE MATH</span>
-            <span class="eq-formula" id="bridgeEquationText">6 + 8 + 6 = 20 / 32</span>
-          </div>
-          <div class="equation-status" id="bridgeStatusBadge">12 beats left to Major 1</div>
-        </div>
-
-        <!-- Visual Pattern Blocks Timeline -->
-        <div class="bridge-blocks-track" id="bridgeBlocksTrack" aria-label="Pattern sequence timeline"></div>
-
-        <!-- Clickable Pattern & Extension Palette -->
-        <div class="bridge-palette-wrap">
-          <div class="palette-header">
-            <span class="palette-label">Add Pattern or Extension Block (<span id="bridgeLensLabel">West Coast Swing</span>):</span>
-            <span class="palette-tip" id="bridgeSmartTip">Tip: Try +4 Extension + 8-Count Whip, or two 6-Count Passes!</span>
-          </div>
-          <div class="bridge-palette" id="bridgePalette"></div>
-        </div>
-      </section>
-
-      <!-- TRACK LAB WORKSPACE -->
-      <section class="track-workspace hidden" id="trackWorkspace">
-        <div class="track-top-row">
-          <div class="track-source-group">
-            <label class="primary-chip-btn file-upload-btn">
-              📂 Load MP3 / Audio
-              <input type="file" id="trackFileInput" accept="audio/*" hidden />
-            </label>
-            <select id="presetTrackSelect" class="pill-select">
-              <option value="">— Studio Tracks (tracks.json) —</option>
-            </select>
-            <button class="chip-btn" id="roomSyncBtn" title="Use silent visual clock synced to live room music (Spotify/DJ)">
-              🎧 Room Music Sync
-            </button>
-          </div>
-          <div class="track-io-group">
-            <button class="chip-btn" id="exportSongMapBtn">⬇ Export Map</button>
-            <label class="chip-btn file-upload-btn">
-              ⬆ Import Map
-              <input type="file" id="importSongMapInput" accept="application/json" hidden />
-            </label>
-          </div>
-        </div>
-
-        <div class="track-player-card">
-          <div class="track-meta-line">
-            <span class="track-name" id="trackNameLabel">Room Music Sync (No file loaded — load an MP3 or use Tap BPM + Snap to 1)</span>
-            <span class="track-time" id="trackTimeLabel">0:00 / 0:00</span>
-          </div>
-
-          <div class="track-scrubber-wrap" id="trackScrubberWrap">
-            <input type="range" id="trackScrubber" class="track-scrubber" min="0" max="100" step="0.05" value="0" disabled />
-            <div class="track-markers-overlay" id="trackMarkersOverlay"></div>
-          </div>
-
-          <div class="track-calib-row">
-            <button class="chip-btn gold-outline" id="trackSetOneBtn" title="Press right on the song's Major 1 downbeat (Key: 1)">
-              ◎ Set Major 1 Here (1)
-            </button>
-            <span class="offset-readout" id="trackOffsetReadout">Downbeat Offset: 0.00s</span>
-            <div class="mark-hit-group">
-              <select id="trackMarkEventSelect" class="pill-select compact"></select>
-              <button class="primary-chip-btn coral" id="trackMarkHitBtn" title="Pin a musical hit at the current song timestamp (Key: M)">
-                ⚑ Mark Hit Now (M)
-              </button>
-            </div>
-          </div>
-
-          <div class="track-marker-list" id="trackMarkerList">
-            <span class="empty-markers-hint">No song hit markers yet — load a track (or play room music) and tap <strong>Mark Hit Now (M)</strong> on drops &amp; breaks!</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==============================================================
-           32-BEAT ARCHITECTURE GRID (Shared Across All Modes)
-           ============================================================== -->
-      <section class="grid-section" id="gridSection">
-        <div class="grid-toolbar">
-          <div class="grid-toolbar-left">
-            <span class="grid-heading" id="gridHeading">32-Beat Phrase Architecture (4 × 8)</span>
-            <span class="grid-legend">
-              <span class="leg-item"><i class="leg-dot gold"></i>Major 1</span>
-              <span class="leg-item"><i class="leg-dot teal"></i>Groove / Tempo</span>
-              <span class="leg-item"><i class="leg-dot coral"></i>Hit / Freeze</span>
-              <span class="leg-item"><i class="leg-dot violet"></i>Partner</span>
+      <!-- FOCUS 1: WHISPER TOP RAIL -->
+      <header class="top-rail" aria-label="Studio navigation">
+        <div class="rail-left">
+          <span class="brand-lockup">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.3" opacity="0.6"/>
+                <rect x="5.5" y="7.5" width="2.5" height="10" rx="1" fill="#e2c078"/>
+                <rect x="9.5" y="10" width="2.5" height="7.5" rx="1" fill="#46a88c"/>
+                <rect x="13.5" y="8.5" width="2.5" height="9" rx="1" fill="#46a88c"/>
+                <rect x="17.5" y="6" width="2.5" height="11.5" rx="1" fill="#e06d80"/>
+              </svg>
             </span>
+            <span class="brand-text">FLEUR DE DANCE</span>
+          </span>
+
+          <button type="button" id="backToStartBtn" class="rail-pill" title="Stop audio and return to start screen">
+            <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Start</span>
+          </button>
+
+          <button type="button" id="setupPickerBtn" class="rail-pill rail-setup-pill" aria-haspopup="dialog" aria-expanded="false">
+            <span class="gold-dot" aria-hidden="true"></span>
+            <span id="railLensLabel">WCS</span>
+            <span class="rail-sep">•</span>
+            <span id="railPhraseLabel">32-Beat</span>
+            <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 6.5L8 10L11.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <nav class="mode-switcher" role="tablist" aria-label="Practice Mode">
+          <button type="button" class="mode-tab active" data-mode="pulse" role="tab" aria-selected="true">Pulse</button>
+          <button type="button" class="mode-tab" data-mode="hunter" role="tab" aria-selected="false">Hit Hunter</button>
+          <button type="button" class="mode-tab" data-mode="bridge" role="tab" aria-selected="false">Bridge to 1</button>
+          <button type="button" class="mode-tab" data-mode="track" role="tab" aria-selected="false">Track Lab</button>
+        </nav>
+
+        <div class="rail-right">
+          <button type="button" id="viewToggleBtn" class="rail-pill" title="Switch between 4×8 Grid and zoomed Runway View">
+            <span id="viewToggleLabel">Runway</span>
+          </button>
+          <button type="button" id="studioDrawerBtn" class="rail-pill" aria-haspopup="dialog" aria-expanded="false">
+            <svg class="ico-xs" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5H13.5M2.5 8H13.5M2.5 11.5H13.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="5.5" cy="4.5" r="1.5" fill="currentColor"/><circle cx="10.5" cy="8" r="1.5" fill="currentColor"/><circle cx="6.5" cy="11.5" r="1.5" fill="currentColor"/></svg>
+            <span>Studio</span>
+            <span id="studioStatusDot" class="status-dot hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- FOCUS 2: CENTERED MODE STAGE -->
+      <main class="center-stage">
+        <div class="stage-card">
+
+          <!-- SPLIT HERO TELEPROMPTER -->
+          <section class="hero-stage" id="heroStage" aria-live="polite">
+            <div class="count-panel" id="countPanel">
+              <div class="count-meta-top">
+                <span class="phrase-tag" id="phraseStructureTag">32-Beat • 4×8</span>
+                <span class="bar-badge" id="barBadge">Eight 1 of 4</span>
+              </div>
+              <div class="giant-count-wrap">
+                <div class="giant-count" id="giantCount">1</div>
+                <div class="beat-of-total" id="beatOfTotal">Beat 1 / 32</div>
+              </div>
+              <div class="bar-job-line" id="barJobLine">Establish slot &amp; elastic tone</div>
+              <div class="phrase-progress-track">
+                <div class="phrase-progress-fill" id="phraseProgressFill"></div>
+              </div>
+            </div>
+
+            <div class="teleprompter-panel" id="teleprompterPanel">
+              <div class="tele-status-row">
+                <span class="tele-pill" id="teleStatusPill">READY</span>
+                <span class="tele-countdown" id="teleCountdown">Press Space or Play to begin</span>
+              </div>
+              <div class="tele-headline" id="teleHeadline">Feel the 32-Beat Architecture</div>
+              <p class="tele-cue" id="teleCue">Tap any beat below to pin a musical event, or switch to Hit Hunter for surprise drops &amp; freezes.</p>
+              <div class="tele-next-strip">
+                <span class="next-label">UP NEXT</span>
+                <span class="next-detail" id="teleNextDetail">Major 1 arrives cleanly after Beat 32</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- ELEMENTAL DECK CROSSOVER LIVE STRIP (Visible only when Elemental is ON) -->
+          <section class="elemental-banner hidden" id="elementalBanner" aria-live="polite">
+            <div class="elem-active-side">
+              <span class="elem-glyph" id="elemActiveGlyph" aria-hidden="true"></span>
+              <div class="elem-info">
+                <div class="elem-title-row">
+                  <span class="elem-kicker">ELEMENTAL CROSSOVER</span>
+                  <strong class="elem-name" id="elemActiveName">Water (Eight 1)</strong>
+                  <span class="elem-quality" id="elemActiveQuality">Flowing • Continuous • Curved</span>
+                </div>
+                <p class="elem-cue" id="elemActiveCue">Pour momentum seamlessly through the joints with zero hard stops.</p>
+              </div>
+            </div>
+            <div class="elem-controls-side">
+              <span class="elem-next-pill" id="elemNextLabel">Eight 2 → Fire</span>
+              <button type="button" id="elemShuffleBtn" class="mini-chip">Shift Elements</button>
+            </div>
+          </section>
+
+          <!-- MODE-SPECIFIC CONTEXT STRIPS -->
+          <!-- 1. Phrase Pulse Strip -->
+          <section class="mode-strip" id="stripPulse">
+            <div class="strip-group">
+              <span class="micro-label">PHRASE BLUEPRINT</span>
+              <span class="strip-hint">Tap any beat cell below to pin or edit an accent.</span>
+            </div>
+            <div class="strip-actions">
+              <button type="button" class="mini-chip" id="pulsePresetWarmupBtn">WCS Warm-Up</button>
+              <button type="button" class="mini-chip" id="pulseMajorOneBtn">Major 1 Freeze</button>
+              <button type="button" class="mini-chip" id="pulseClearBtn">Clear Pins</button>
+            </div>
+          </section>
+
+          <!-- 2. Hit Hunter Strip -->
+          <section class="mode-strip hidden" id="stripHunter">
+            <div class="strip-group">
+              <div class="seg-group" id="difficultyGroup" role="group" aria-label="Hit Hunter difficulty">
+                <button type="button" class="seg-btn" data-diff="guided">Guided</button>
+                <button type="button" class="seg-btn active" data-diff="studio">Studio</button>
+                <button type="button" class="seg-btn" data-diff="improviser">Improviser</button>
+              </div>
+              <label class="inline-check">
+                <input type="checkbox" id="autoDealToggle" checked />
+                <span>Auto-Deal</span>
+              </label>
+              <label class="inline-check">
+                <input type="checkbox" id="hunterPartnerToggle" checked />
+                <span>Partner</span>
+              </label>
+              <label class="inline-check">
+                <input type="checkbox" id="hunterElementalToggle" />
+                <span>Elemental</span>
+              </label>
+            </div>
+            <div class="strip-actions">
+              <button type="button" class="mini-chip mini-chip-gold" id="dealPhraseBtn">Deal New Phrase (R)</button>
+            </div>
+          </section>
+
+          <!-- 3. Bridge to 1 Workspace -->
+          <section class="bridge-workspace hidden" id="bridgeWorkspace">
+            <div class="bridge-top-row">
+              <div class="bridge-puzzle-info">
+                <div class="bridge-title-row">
+                  <span class="micro-label">BRIDGE TO 1</span>
+                  <strong id="bridgePuzzleTitle" class="bridge-title">Classic 3-Pattern Gap (12 Beats Left)</strong>
+                </div>
+                <p id="bridgePuzzlePrompt" class="bridge-prompt">You danced 6 + 8 + 6 = 20 beats. Build a 12-beat bridge to hit Major 1.</p>
+              </div>
+              <div class="bridge-actions">
+                <button type="button" class="mini-chip" id="bridgeNewPuzzleBtn">Next Puzzle</button>
+                <button type="button" class="mini-chip" id="bridgeRandomPuzzleBtn">Random Gap</button>
+                <button type="button" class="mini-chip" id="bridgeClearUserBtn">Clear Added</button>
+                <button type="button" class="mini-chip" id="bridgeClearAllBtn">Empty</button>
+              </div>
+            </div>
+
+            <div class="bridge-equation-bar">
+              <div class="eq-left">
+                <span class="micro-label">PHRASE MATH</span>
+                <strong id="bridgeEquationText" class="eq-formula">6 + 8 + 6 = 20 / 32</strong>
+              </div>
+              <span id="bridgeStatusBadge" class="eq-status">12 beats left to Major 1</span>
+            </div>
+
+            <div class="bridge-blocks-track" id="bridgeBlocksTrack" aria-label="Pattern sequence timeline"></div>
+
+            <div class="bridge-palette-wrap">
+              <div class="palette-head">
+                <span class="micro-label">ADD PATTERN / EXTENSION (<span id="bridgeLensLabel">WCS</span>)</span>
+                <span class="palette-tip" id="bridgeSmartTip">Try +4 Extension + 8-Count Whip, or two 6-Count Passes.</span>
+              </div>
+              <div class="bridge-palette" id="bridgePalette"></div>
+            </div>
+          </section>
+
+          <!-- 4. Track Lab Workspace -->
+          <section class="track-workspace hidden" id="trackWorkspace">
+            <div class="track-top-row">
+              <div class="track-source-group">
+                <label class="mini-chip mini-chip-gold file-upload-btn">
+                  Load MP3 / Audio
+                  <input type="file" id="trackFileInput" accept="audio/*" hidden />
+                </label>
+                <select id="presetTrackSelect" class="studio-select" aria-label="Studio preset tracks">
+                  <option value="">Studio Tracks (tracks.json)</option>
+                </select>
+                <button type="button" class="mini-chip" id="roomSyncBtn">Room Music Sync</button>
+              </div>
+              <div class="track-io-group">
+                <button type="button" class="mini-chip" id="exportSongMapBtn">Export Map</button>
+                <label class="mini-chip file-upload-btn">
+                  Import Map
+                  <input type="file" id="importSongMapInput" accept="application/json" hidden />
+                </label>
+              </div>
+            </div>
+
+            <div class="track-player-card">
+              <div class="track-meta-line">
+                <span id="trackNameLabel" class="track-name">Room Music Sync — load an MP3 or use Tap BPM + Snap 1 with speakers</span>
+                <span id="trackTimeLabel" class="track-time">0:00 / 0:00</span>
+              </div>
+              <div class="track-scrubber-wrap">
+                <input type="range" id="trackScrubber" class="studio-slider" min="0" max="100" step="0.05" value="0" disabled aria-label="Song playback scrubber" />
+                <div class="track-markers-overlay" id="trackMarkersOverlay"></div>
+              </div>
+              <div class="track-calib-row">
+                <div class="track-calib-left">
+                  <button type="button" class="mini-chip mini-chip-gold" id="trackSetOneBtn">Set Major 1 Here (1)</button>
+                  <span id="trackOffsetReadout" class="offset-readout">Offset: 0.00s</span>
+                </div>
+                <div class="track-calib-right">
+                  <select id="trackMarkEventSelect" class="studio-select" aria-label="Event to mark"></select>
+                  <button type="button" class="mini-chip mini-chip-rose" id="trackMarkHitBtn">Mark Hit (M)</button>
+                </div>
+              </div>
+              <div class="track-marker-list" id="trackMarkerList"></div>
+            </div>
+          </section>
+
+          <!-- 32-BEAT ARCHITECTURAL GRID -->
+          <section class="grid-section" id="gridSection">
+            <div class="grid-toolbar">
+              <span class="grid-heading" id="gridHeading">32-Beat Phrase Architecture (4 × 8)</span>
+              <span class="grid-legend">
+                <span class="leg-item"><i class="leg-dot gold"></i>Major 1</span>
+                <span class="leg-item"><i class="leg-dot teal"></i>Groove</span>
+                <span class="leg-item"><i class="leg-dot rose"></i>Hit / Freeze</span>
+                <span class="leg-item"><i class="leg-dot violet"></i>Partner</span>
+              </span>
+            </div>
+            <div class="phrase-grid" id="phraseGrid" role="grid" aria-label="Interactive musical phrase grid"></div>
+          </section>
+
+          <!-- RUNWAY VIEW (Zoomed 10-ft Timeline) -->
+          <section class="runway-section hidden" id="runwaySection">
+            <div class="runway-head">
+              <div class="runway-bar-label" id="runwayBarLabel">EIGHT 1 OF 4 — ESTABLISH</div>
+              <div class="runway-elem-strip hidden" id="runwayElemStrip">
+                <span id="runwayElemCurrent" class="runway-elem-cur">WATER • Flowing • Continuous</span>
+                <span id="runwayElemNext" class="runway-elem-nxt">Next Eight → Fire</span>
+              </div>
+            </div>
+            <div class="runway-beats" id="runwayBeats"></div>
+            <div class="runway-elem-map hidden" id="runwayElemMap"></div>
+            <div class="runway-upcoming-list" id="runwayUpcomingList"></div>
+          </section>
+        </div>
+      </main>
+
+      <!-- FOCUS 3: SCULPTED 3-TRIGGER ACTION DOCK -->
+      <footer class="action-dock" aria-label="Playback and phrasing controls">
+        <div class="dock-cluster dock-left">
+          <div class="bpm-stepper" role="group" aria-label="Tempo BPM">
+            <button type="button" id="bpmDownBtn" class="step-btn" aria-label="Decrease BPM">−</button>
+            <span class="bpm-readout"><strong id="bpmValue">92</strong> <small>BPM</small></span>
+            <button type="button" id="bpmUpBtn" class="step-btn" aria-label="Increase BPM">+</button>
           </div>
-          <div class="grid-toolbar-right">
-            <label class="inline-select-label">
-              Phrase:
-              <select id="phraseLengthSelect" class="pill-select compact">
-                <option value="32" selected>32 Beats (4×8)</option>
-                <option value="16">16 Beats (2×8)</option>
-                <option value="48">48 Beats (6×8)</option>
-                <option value="64">64 Beats (8×8)</option>
-                <option value="24w">24 Beats (3/4 Waltz)</option>
-              </select>
-            </label>
+          <button type="button" id="tapBpmBtn" class="dock-btn" title="Tap tempo (T)">Tap</button>
+          <button type="button" id="snapOneBtn" class="dock-btn dock-btn-accent" title="Snap immediately to Major 1 (1)">Snap 1</button>
+          <div class="nudge-pair dock-hide-md" title="Fine sync nudge (±40ms)">
+            <button type="button" id="nudgeBackBtn" class="nudge-btn" aria-label="Nudge earlier">←</button>
+            <button type="button" id="nudgeFwdBtn" class="nudge-btn" aria-label="Nudge later">→</button>
           </div>
         </div>
 
-        <div class="phrase-grid" id="phraseGrid" role="grid" aria-label="Interactive musical phrase grid"></div>
-      </section>
-
-      <!-- RUNWAY VIEW (Zoomed 10-ft Timeline — toggled via Runway button) -->
-      <section class="runway-section hidden" id="runwaySection">
-        <div class="runway-header-bar">
-          <div class="runway-bar-label" id="runwayBarLabel">EIGHT 1 OF 4 — ESTABLISH</div>
-          <div class="runway-elem-strip hidden" id="runwayElemStrip">
-            <span class="runway-elem-current" id="runwayElemCurrent">🌊 WATER • Flowing • Continuous</span>
-            <span class="runway-elem-next" id="runwayElemNext">Next Eight → 🔥 Fire</span>
-          </div>
+        <div class="dock-cluster dock-center">
+          <button type="button" id="playPauseBtn" class="hero-dock-cta">
+            <span id="playPauseIcon" class="play-icon" aria-hidden="true">
+              <svg viewBox="0 0 18 18" fill="none"><polygon points="5,3 15,9 5,15" fill="currentColor"/></svg>
+            </span>
+            <span id="playPauseText">Play Phrase</span>
+            <span class="key-hint">SPACE</span>
+          </button>
+          <button type="button" id="restartBtn" class="dock-btn" title="Restart from Beat 1 / Major 1 (0)">↺ 1</button>
         </div>
-        <div class="runway-beats" id="runwayBeats"></div>
-        <div class="runway-elem-map hidden" id="runwayElemMap" aria-label="Element per Eight overview"></div>
-        <div class="runway-upcoming-list" id="runwayUpcomingList"></div>
-      </section>
 
-    </main>
+        <div class="dock-cluster dock-right">
+          <button type="button" id="quickElementalBtn" class="dock-btn" aria-pressed="false" title="Toggle Elemental Deck Crossover">Elemental</button>
+          <button type="button" id="quickChimesBtn" class="dock-btn active" aria-pressed="true" title="Toggle musical cue chimes">Chimes</button>
+          <button type="button" id="quickVoiceBtn" class="dock-btn" aria-pressed="false" title="Toggle spoken voice callouts (off by default)">Voice</button>
+          <button type="button" id="projectorBtn" class="dock-btn dock-hide-sm" title="Studio wall projector mode (P)">Projector</button>
+          <button type="button" id="exportCardBtn" class="dock-btn dock-hide-sm" title="Download 1080×1350 PNG Phrase Blueprint Card">PNG</button>
+        </div>
+      </footer>
+    </div>
 
     <!-- ================================================================
-         STICKY BOTTOM TRANSPORT BAR
+         STYLE, PHRASE & GROOVE POPOVER (OPAQUE SURFACE)
          ================================================================ -->
-    <footer class="transport-bar" id="transportBar">
-      <div class="transport-left">
-        <button id="playPauseBtn" class="play-btn" title="Play / Pause (Space)">
-          <span id="playPauseIcon">▶</span>
-          <span id="playPauseText">Play</span>
-        </button>
-
-        <button id="restartBtn" class="sync-btn" title="Restart cleanly from Beat 1 / Major 1 (Key: 0)">
-          ↺ Restart
-        </button>
-
-        <div class="bpm-cluster">
-          <button id="bpmDownBtn" class="step-btn" aria-label="Decrease BPM">−</button>
-          <div class="bpm-display">
-            <input type="number" id="bpmInput" min="50" max="180" value="92" aria-label="BPM" />
-            <span class="bpm-unit">BPM</span>
-          </div>
-          <button id="bpmUpBtn" class="step-btn" aria-label="Increase BPM">+</button>
-          <button id="tapBpmBtn" class="tap-btn" title="Tap tempo (T)">Tap</button>
+    <div id="setupPopoverBackdrop" class="popover-backdrop hidden" aria-hidden="true"></div>
+    <div id="setupPopover" class="setup-popover hidden" role="dialog" aria-modal="true" aria-label="Style lens, phrase length, and groove">
+      <div class="popover-head">
+        <div>
+          <p class="micro-label">ARCHITECTURE &amp; GROOVE</p>
+          <h2 class="popover-title">Phrase Setup</h2>
         </div>
-
-        <button id="mobileTransportToggleBtn" class="sync-btn mobile-transport-toggle" type="button" aria-expanded="false" title="Show or hide groove, sync, volume &amp; sound toggles">
-          🎛 Audio ▾
+        <button type="button" id="closeSetupPopoverBtn" class="icon-close-btn" aria-label="Close phrase setup">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
       </div>
 
-      <div class="transport-center">
-        <button id="snapOneBtn" class="sync-btn gold" title="Snap immediately to Major 1 (Key: 1)">◎ Snap to 1</button>
-        <div class="nudge-group" title="Fine sync nudge for live room music">
-          <button id="nudgeBackBtn" class="sync-btn" title="Nudge earlier (Left Arrow)">←</button>
-          <button id="nudgeFwdBtn" class="sync-btn" title="Nudge later (Right Arrow)">→</button>
-        </div>
-        <select id="grooveQuickSelect" class="pill-select compact" title="Practice Groove">
-          <option value="wcs-pocket">WCS Pocket (Swung)</option>
-          <option value="wcs-straight">WCS Straight Groove</option>
-          <option value="slow-blues">Slow Blues</option>
-          <option value="upbeat-pop">Upbeat Pop</option>
-          <option value="latin-clave">Latin Clave</option>
-          <option value="metronome">Metronome</option>
-          <option value="silent">Silent (Visual)</option>
-        </select>
-        <div class="segmented feel-toggle" id="feelToggleGroup" role="group" aria-label="Beat Feel">
-          <button class="seg-btn active" data-feel="swung" title="Swung 8ths (62/38 rolling feel)">Swung</button>
-          <button class="seg-btn" data-feel="straight" title="Straight 8ths (50/50 contemporary feel)">Straight</button>
+      <div class="popover-section">
+        <span class="micro-label">PARTNER DANCE LENS</span>
+        <div id="popoverLensGroup" class="popover-pill-grid">
+          <button type="button" class="pop-pill active" data-lens="wcs">West Coast Swing</button>
+          <button type="button" class="pop-pill" data-lens="smooth">Smooth / Standard</button>
+          <button type="button" class="pop-pill" data-lens="latin">Latin / Rhythm</button>
+          <button type="button" class="pop-pill" data-lens="country">Country / NC2S</button>
+          <button type="button" class="pop-pill" data-lens="all">All Partner</button>
         </div>
       </div>
 
-      <div class="transport-right">
-        <div class="volume-cluster" title="Master Volume">
-          <button id="muteBtn" class="mute-btn" aria-label="Mute / Unmute" title="Mute / Unmute">🔊</button>
-          <input type="range" id="masterVolSlider" class="vol-slider" min="0" max="1" step="0.02" value="0.85" aria-label="Master Volume" />
-        </div>
-        <button id="quickElementalBtn" class="toggle-pill" title="Toggle Elemental Deck Crossover (Earth/Water/Fire/Air/Aether)">
-          ✦ Elemental: <strong id="quickElementalState">OFF</strong>
-        </button>
-        <button id="quickChimesBtn" class="toggle-pill active" title="Toggle event chimes">🔔</button>
-        <button id="quickVoiceBtn" class="toggle-pill" title="Toggle voice callouts">🗣️</button>
-      </div>
-    </footer>
-  </div>
-
-  <!-- ==================================================================
-       STUDIO CONTROLS DRAWER (Slide-Over Panel)
-       ================================================================== -->
-  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
-  <aside class="studio-drawer hidden" id="studioDrawer" aria-label="Studio Controls">
-    <div class="drawer-header">
-      <div>
-        <h2>Studio Controls</h2>
-        <p class="drawer-sub">Presets, Grooves, Filters &amp; Backups</p>
-      </div>
-      <button id="drawerCloseBtn" class="icon-pill" aria-label="Close Studio Controls">✕</button>
-    </div>
-
-    <div class="drawer-body">
-      <!-- Curated Presets -->
-      <section class="drawer-section">
-        <h3>Curated Studio Presets</h3>
-        <div class="preset-cards" id="presetCardsList"></div>
-      </section>
-
-      <!-- Groove & Audio Settings -->
-      <section class="drawer-section">
-        <h3>Audio &amp; Groove Engine</h3>
-        <div class="control-row">
-          <label for="swingToggle">Swing Feel (WCS / Blues)</label>
-          <input type="checkbox" id="swingToggle" checked />
-        </div>
-        <div class="control-row">
-          <label for="bar4LiftToggle">Bar 4 Turnaround Lift (Beats 29–32)</label>
-          <input type="checkbox" id="bar4LiftToggle" checked />
-        </div>
-        <div class="control-row">
-          <label for="voiceModeSelect">Voice Callouts</label>
-          <select id="voiceModeSelect" class="pill-select compact">
-            <option value="off">Off</option>
-            <option value="events">Events Only ("Freeze on 1")</option>
-            <option value="bars">Events + Bar Counts ("Bar 4")</option>
+      <div class="popover-section">
+        <div class="drawer-row">
+          <label for="phraseLengthSelect" class="drawer-label">Phrase Length</label>
+          <select id="phraseLengthSelect" class="studio-select">
+            <option value="32" selected>32 Beats (4×8 Major)</option>
+            <option value="16">16 Beats (2×8)</option>
+            <option value="48">48 Beats (6×8 Blues)</option>
+            <option value="64">64 Beats (8×8 Chorus)</option>
+            <option value="24w">24 Beats (3/4 Waltz)</option>
           </select>
         </div>
-        <div class="control-row slider-row">
-          <label for="grooveVolSlider">Groove / Track Volume</label>
-          <input type="range" id="grooveVolSlider" min="0" max="1" step="0.05" value="0.72" />
-        </div>
-        <div class="control-row slider-row">
-          <label for="cueVolSlider">Chime &amp; Voice Volume</label>
-          <input type="range" id="cueVolSlider" min="0" max="1" step="0.05" value="0.75" />
-        </div>
-      </section>
 
-      <!-- Event Deck & Crossover Filters -->
-      <section class="drawer-section">
-        <h3>Event Deck &amp; Safety Filters</h3>
-        <div class="control-row">
-          <label for="filterPunctuation">Punctuation (Hits, Freezes, Rebounds)</label>
-          <input type="checkbox" id="filterPunctuation" checked />
+        <div class="drawer-row">
+          <label for="grooveQuickSelect" class="drawer-label">Studio Groove</label>
+          <select id="grooveQuickSelect" class="studio-select">
+            <option value="wcs-pocket">WCS Pocket (Swung)</option>
+            <option value="wcs-straight">WCS Straight Groove</option>
+            <option value="slow-blues">Slow Blues / Lyrical</option>
+            <option value="upbeat-pop">Upbeat Pop / Hustle</option>
+            <option value="latin-clave">Latin Clave</option>
+            <option value="metronome">Studio Metronome</option>
+            <option value="silent">Silent (Visual Clock)</option>
+          </select>
         </div>
-        <div class="control-row">
-          <label for="filterTempo">Tempo &amp; Pocket (Half-Time, Double-Time)</label>
-          <input type="checkbox" id="filterTempo" checked />
-        </div>
-        <div class="control-row">
-          <label for="filterSpace">Breath &amp; Space (Stillness, Suspend)</label>
-          <input type="checkbox" id="filterSpace" checked />
-        </div>
-        <div class="control-row">
-          <label for="filterPartner">Partner Prompts (Spotlight, Hijack, Mirror)</label>
-          <input type="checkbox" id="filterPartner" checked />
-        </div>
-        <div class="control-row highlight-row">
-          <label for="filterElemental">
-            <strong>✦ Elemental Deck Crossover</strong>
-            <small>Drop Earth / Water / Fire / Air / Aether shifts on phrase changes</small>
-          </label>
-          <input type="checkbox" id="filterElemental" />
-        </div>
-        <div class="control-row">
-          <label for="kneeSafeToggle">Knee-Safe Filter (Exclude Low Drops)</label>
-          <input type="checkbox" id="kneeSafeToggle" />
-        </div>
-      </section>
 
-      <!-- Saved Blueprints & JSON Backup -->
-      <section class="drawer-section">
-        <h3>Saved Phrase Blueprints</h3>
-        <div class="save-bp-row">
-          <input type="text" id="blueprintNameInput" class="text-input" placeholder="e.g., WCS Whip-to-Freeze Drill" />
-          <button id="saveBlueprintBtn" class="primary-chip-btn">Save</button>
+        <div class="drawer-row">
+          <span class="drawer-label">Beat Feel</span>
+          <div class="seg-group" id="feelToggleGroup" role="group" aria-label="Beat feel">
+            <button type="button" class="seg-btn active" data-feel="swung">Swung</button>
+            <button type="button" class="seg-btn" data-feel="straight">Straight</button>
+          </div>
         </div>
-        <div class="saved-bp-list" id="savedBlueprintsList"></div>
-        <div class="backup-row">
-          <button id="exportStateBtn" class="chip-btn">⬇ Export Backup JSON</button>
-          <label class="chip-btn file-upload-btn">
-            ⬆ Import JSON
-            <input type="file" id="importStateInput" accept="application/json" hidden />
-          </label>
-        </div>
-      </section>
-
-      <!-- Shortcuts -->
-      <section class="drawer-section">
-        <h3>Studio Keyboard Shortcuts</h3>
-        <div class="shortcuts-grid">
-          <div><kbd>Space</kbd> Play / Pause</div>
-          <div><kbd>0</kbd> Restart from Major 1</div>
-          <div><kbd>T</kbd> Tap BPM</div>
-          <div><kbd>1</kbd> Snap to Major 1</div>
-          <div><kbd>R</kbd> Deal New Phrase</div>
-          <div><kbd>P</kbd> Projector Mode</div>
-          <div><kbd>M</kbd> Mark Hit (Track Lab)</div>
-          <div><kbd>←</kbd> <kbd>→</kbd> Nudge Sync ±40ms</div>
-          <div><kbd>Esc</kbd> Close Modal / Projector</div>
-        </div>
-      </section>
+      </div>
     </div>
-  </aside>
 
-  <!-- ==================================================================
-       BEAT PIN PICKER MODAL (Click any beat in Phrase Pulse / Grid)
-       ================================================================== -->
-  <div class="modal-backdrop hidden" id="pinModalBackdrop">
-    <div class="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
-      <div class="pin-modal-header">
+    <!-- ================================================================
+         STUDIO DRAWER (PRESETS & AUDIO • FILTERS & BLUEPRINTS • GUIDE & THEME)
+         ================================================================ -->
+    <div id="studioDrawerBackdrop" class="popover-backdrop hidden" aria-hidden="true"></div>
+    <aside id="studioDrawer" class="studio-drawer hidden" role="dialog" aria-modal="true" aria-label="Studio controls">
+      <div class="drawer-head">
         <div>
-          <h3 id="pinModalTitle">Pin Event on Beat 1</h3>
-          <p class="pin-modal-sub" id="pinModalSub">Eight 1 • Beat 1 (Major 1)</p>
+          <p class="micro-label">MUSICALITY ATELIER CONTROLS</p>
+          <h2 class="popover-title">Studio</h2>
         </div>
-        <button id="pinModalCloseBtn" class="icon-pill" aria-label="Close picker">✕</button>
+        <button type="button" id="closeStudioDrawerBtn" class="icon-close-btn" aria-label="Close studio drawer">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="drawer-tab active" data-drawer-tab="audio" role="tab" aria-selected="true">Presets &amp; Audio</button>
+        <button type="button" class="drawer-tab" data-drawer-tab="filters" role="tab" aria-selected="false">Filters &amp; Saves</button>
+        <button type="button" class="drawer-tab" data-drawer-tab="guide" role="tab" aria-selected="false">Guide &amp; Theme</button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Tab 1: Presets & Audio -->
+        <div id="drawerTabAudio" class="drawer-panel">
+          <div class="drawer-section">
+            <span class="micro-label">CURATED STUDIO PRESETS</span>
+            <div class="preset-cards" id="presetCardsList"></div>
+          </div>
+
+          <div class="drawer-section">
+            <span class="micro-label">AUDIO &amp; VOICE (OFF BY DEFAULT)</span>
+            <label class="drawer-check">
+              <input type="checkbox" id="bar4LiftToggle" checked />
+              <span>Bar 4 Turnaround Lift (subtle swell on Beats 29–32)</span>
+            </label>
+            <div class="drawer-row">
+              <label for="voiceModeSelect" class="drawer-label">Voice Callouts</label>
+              <select id="voiceModeSelect" class="studio-select">
+                <option value="off" selected>Off</option>
+                <option value="events">Events Only ("Freeze on 1")</option>
+                <option value="bars">Events + Eight Counts</option>
+              </select>
+            </div>
+            <div class="drawer-slider-block">
+              <div class="drawer-row">
+                <label for="masterVolSlider" class="drawer-label">Master Volume</label>
+                <span id="masterVolVal" class="drawer-val">85%</span>
+              </div>
+              <input type="range" id="masterVolSlider" class="studio-slider" min="0" max="1" step="0.02" value="0.85" />
+            </div>
+            <div class="drawer-slider-block">
+              <div class="drawer-row">
+                <label for="grooveVolSlider" class="drawer-label">Groove / Track Mix</label>
+                <span id="grooveVolVal" class="drawer-val">82%</span>
+              </div>
+              <input type="range" id="grooveVolSlider" class="studio-slider" min="0" max="1" step="0.05" value="0.82" />
+            </div>
+            <div class="drawer-slider-block">
+              <div class="drawer-row">
+                <label for="cueVolSlider" class="drawer-label">Chimes &amp; Voice Mix</label>
+                <span id="cueVolVal" class="drawer-val">82%</span>
+              </div>
+              <input type="range" id="cueVolSlider" class="studio-slider" min="0" max="1" step="0.05" value="0.82" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Filters & Blueprints -->
+        <div id="drawerTabFilters" class="drawer-panel hidden">
+          <div class="drawer-section">
+            <span class="micro-label">HIT HUNTER DECK &amp; SAFETY FILTERS</span>
+            <label class="drawer-check"><input type="checkbox" id="filterPunctuation" checked /><span>Punctuation (Hits, Freezes, Rebounds)</span></label>
+            <label class="drawer-check"><input type="checkbox" id="filterTempo" checked /><span>Tempo &amp; Pocket (Half-Time, Double-Time)</span></label>
+            <label class="drawer-check"><input type="checkbox" id="filterSpace" checked /><span>Breath &amp; Space (Stillness, Suspend)</span></label>
+            <label class="drawer-check"><input type="checkbox" id="filterPartner" checked /><span>Partner Prompts (Spotlight, Hijack, Mirror)</span></label>
+            <label class="drawer-check"><input type="checkbox" id="filterElemental" /><span>Elemental Deck Crossover (Earth/Water/Fire/Air/Aether)</span></label>
+            <label class="drawer-check"><input type="checkbox" id="kneeSafeToggle" /><span>Knee-Safe Filter (Exclude Low Drops)</span></label>
+          </div>
+
+          <div class="drawer-section">
+            <span class="micro-label">SAVED PHRASE BLUEPRINTS</span>
+            <div class="save-bp-row">
+              <input type="text" id="blueprintNameInput" class="text-input" placeholder="e.g., WCS Whip-to-Freeze" />
+              <button type="button" id="saveBlueprintBtn" class="mini-chip mini-chip-gold">Save</button>
+            </div>
+            <div class="saved-bp-list" id="savedBlueprintsList"></div>
+            <div class="backup-row">
+              <button type="button" id="exportStateBtn" class="mini-chip">Export Backup JSON</button>
+              <label class="mini-chip file-upload-btn">
+                Import JSON
+                <input type="file" id="importStateInput" accept="application/json" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Guide, Theme & Share -->
+        <div id="drawerTabGuide" class="drawer-panel hidden">
+          <div class="drawer-section">
+            <span class="micro-label">APPEARANCE</span>
+            <div class="theme-choice-row">
+              <button type="button" id="themeDarkBtn" class="theme-choice active">Obsidian Dark</button>
+              <button type="button" id="themeLightBtn" class="theme-choice">Warm Parchment</button>
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <span class="micro-label">32-BEAT PHRASING BASICS</span>
+            <div class="guide-box">
+              <strong>The 4 × 8 Musical Story</strong>
+              <p>Most partner songs move in four 8-beat chapters: Eight 1 launches the theme, Eight 2 develops it, Eight 3 adds contrast, and Eight 4 builds into the turnaround.</p>
+            </div>
+            <div class="guide-box">
+              <strong>Why Major 1 Matters</strong>
+              <p>Beat 1 of Eight 1 (right after Beat 32) is where choruses hit and instruments enter. Landing a clean anchor, freeze, or shape on Major 1 makes your dancing feel woven into the music.</p>
+            </div>
+            <div class="guide-box">
+              <strong>Bridge to 1 Math</strong>
+              <p>Because 6-count patterns naturally cross 8-count barlines, +2 and +4 extensions act as musical shock absorbers to land cleanly on Major 1.</p>
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <span class="micro-label">KEYBOARD SHORTCUTS</span>
+            <div class="shortcut-grid">
+              <span><kbd>Space</kbd> Play / Stop</span>
+              <span><kbd>0</kbd> Restart on 1</span>
+              <span><kbd>T</kbd> Tap BPM</span>
+              <span><kbd>1</kbd> Snap Major 1</span>
+              <span><kbd>R</kbd> Deal Phrase</span>
+              <span><kbd>P</kbd> Projector</span>
+              <span><kbd>M</kbd> Mark Hit</span>
+              <span><kbd>←/→</kbd> Nudge ±40ms</span>
+            </div>
+          </div>
+
+          <div class="drawer-section">
+            <span class="micro-label">SHAREABLE BLUEPRINT CARD</span>
+            <p class="drawer-note">Download a 1080×1350 branded Obsidian &amp; Gold card of your current phrase architecture, BPM, and pinned hits.</p>
+            <button type="button" id="drawerExportBtn" class="hero-cta hero-cta-sm full-width">Download Phrase Card (PNG)</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ================================================================
+         BEAT PIN PICKER MODAL (OPAQUE SURFACE)
+         ================================================================ -->
+    <div class="popover-backdrop hidden" id="pinModalBackdrop"></div>
+    <div class="pin-modal hidden" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+      <div class="popover-head">
+        <div>
+          <p class="micro-label" id="pinModalSub">EIGHT 1 • BEAT 1 (MAJOR 1)</p>
+          <h3 class="popover-title" id="pinModalTitle">Pin Event on Beat 1</h3>
+        </div>
+        <button type="button" id="pinModalCloseBtn" class="icon-close-btn" aria-label="Close picker">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="pin-modal-body" id="pinModalBody"></div>
       <div class="pin-modal-footer">
-        <button id="pinClearBeatBtn" class="chip-btn danger">Remove Event on This Beat</button>
-        <button id="pinDoneBtn" class="primary-chip-btn">Done</button>
+        <button type="button" id="pinClearBeatBtn" class="mini-chip mini-chip-rose">Remove Event</button>
+        <button type="button" id="pinDoneBtn" class="mini-chip mini-chip-gold">Done</button>
       </div>
     </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
-  <!-- ==================================================================
-       NEW DANCER QUICK GUIDE MODAL ("How 32-Beat Phrasing Works")
-       ================================================================== -->
-  <div class="modal-backdrop hidden" id="basicsModalBackdrop">
-    <div class="pin-modal basics-modal" role="dialog" aria-modal="true" aria-labelledby="basicsModalTitle">
-      <div class="pin-modal-header">
-        <div>
-          <h3 id="basicsModalTitle">Welcome to The Phrase Architect</h3>
-          <p class="pin-modal-sub">A Plain-English Musicality Guide for Partner Dancers</p>
-        </div>
-        <button id="basicsModalCloseBtn" class="icon-pill" aria-label="Close guide">✕</button>
-      </div>
-      <div class="pin-modal-body basics-body">
-        <div class="basics-block">
-          <h4>1. What is a 32-Beat Phrase (4 × 8)?</h4>
-          <p>Most partner dance songs—West Coast Swing, Pop, R&amp;B, Blues, Country, and Ballroom—are built in repeating <strong>32-beat musical stories</strong> made of four 8-beat chapters:</p>
-          <div class="basics-eights-row">
-            <div><strong>Eight 1</strong><span>Fresh start (Major 1!)</span></div>
-            <div><strong>Eight 2</strong><span>Develop the groove</span></div>
-            <div><strong>Eight 3</strong><span>Contrast or peak</span></div>
-            <div><strong>Eight 4</strong><span>Turnaround &amp; build</span></div>
-          </div>
-        </div>
-
-        <div class="basics-block">
-          <h4>2. Why Does the Golden “Major 1” Matter?</h4>
-          <p>Beat 1 of Eight 1 (right after Beat 32) is the <strong>Major 1</strong>—where the chorus hits, new instruments enter, or the energy shifts. When you land a clean Freeze, Anchor, or Shape right on the Major 1, your dancing suddenly looks effortless and connected to the music.</p>
-        </div>
-
-        <div class="basics-block">
-          <h4>3. Swung vs. Straight Beats</h4>
-          <p>Use the <strong>Swung | Straight</strong> pill on the bottom bar to hear and feel the two main WCS grooves:</p>
-          <ul>
-            <li><strong>Swung (WCS Pocket / Blues):</strong> Rolling, bouncy, uneven triple timing (<em>“da-duhh, da-duhh”</em>)—relaxed and soulful.</li>
-            <li><strong>Straight (Modern R&amp;B / Pop):</strong> Crisp, even eighth-notes (<em>“1-and-2-and”</em>)—clean, smooth, and contemporary.</li>
-          </ul>
-        </div>
-
-        <div class="basics-block">
-          <h4>4. Recommended Learning Path</h4>
-          <ol class="basics-path">
-            <li><strong>Phrase Pulse:</strong> Hear the 4 Eights change and practice catching the Major 1.</li>
-            <li><strong>Hit Hunter (Guided):</strong> Let the app deal surprise musical cues with an 8-beat warning.</li>
-            <li><strong>Bridge to 1:</strong> See how 6-count &amp; 8-count patterns add up to 32 beats using +2/+4 extensions.</li>
-            <li><strong>Track Lab:</strong> Load your own songs (or tap along with room music) and mark real musical drops!</li>
-          </ol>
-        </div>
-      </div>
-      <div class="pin-modal-footer">
-        <span class="basics-foot-note">Tip: Click <strong>? Guide</strong> anytime to show or hide mode objectives.</span>
-        <button id="basicsGotItBtn" class="primary-chip-btn">Got It — Let’s Dance!</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="presets.js?v=1.1.0"></script>
-  <script src="audio.js?v=1.1.0"></script>
-  <script src="app.js?v=1.1.0"></script>
+  <script src="presets.js?v=2.0.0"></script>
+  <script src="audio.js?v=2.0.0"></script>
+  <script src="app.js?v=2.0.0"></script>
 </body>
 </html>
